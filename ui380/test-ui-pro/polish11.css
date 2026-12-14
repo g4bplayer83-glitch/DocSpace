@@ -1,0 +1,20 @@
+.ds-v2 #v2-media-draft{display:flex;gap:12px;padding:8px 4px;overflow-x:auto;flex-shrink:0}
+.ds-v2 #v2-media-draft[hidden]{display:none}
+.v2-media-draft-card{position:relative;flex:0 0 72px;height:72px;background:var(--panel);border:1px solid var(--border);border-radius:11px}
+.v2-media-draft-card img{width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.v2-media-draft-card button{position:absolute;top:3px;right:3px;display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--border);border-radius:50%;background:var(--panel);color:var(--text);padding:0}
+.ds-v2 #attachment-preview .image-preview{object-fit:contain}
+.ds-v2 #message-list .message-media-meta{display:none!important}
+.ds-v2 .v2-inline-media{padding:0;border:0;border-radius:12px;max-width:100%;overflow:hidden}
+.ds-v2 .v2-inline-sticker img{width:min(136px,100%);height:136px;object-fit:contain}
+.ds-v2 #message-list .message{position:relative}
+.ds-v2 #message-list .message>:is(.message-body,.avatar,.message-actions){translate:var(--v2-swipe-distance,0px) 0}
+.v2-swipe-badge{position:absolute;right:8px;top:50%;transform:translateY(-50%) scale(.78);opacity:0;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:50%;font-size:20px;pointer-events:none}
+.v2-swipe-badge.visible{opacity:1;transform:translateY(-50%) scale(1)}
+.v2-swipe-badge.armed{background:var(--accent);color:var(--panel);border-color:transparent}
+@media(prefers-reduced-motion:no-preference){
+body:not(.reduce-motion):not([data-glass-motion=off]) #message-list .message:not(.v2-swiping)>:is(.message-body,.avatar,.message-actions){transition:translate 210ms cubic-bezier(.075,.82,.165,1)}
+body:not(.reduce-motion):not([data-glass-motion=off]) .v2-swipe-badge{transition:opacity 160ms ease,transform 190ms cubic-bezier(.075,.82,.165,1),background-color 120ms ease}
+body:not(.reduce-motion):not([data-glass-motion=off]) .v2-media-draft-card{animation:v2-smooth-reveal 200ms cubic-bezier(.075,.82,.165,1) both}
+}
+.v2-upload-preview video{width:62px;height:62px;object-fit:contain;border-radius:9px}

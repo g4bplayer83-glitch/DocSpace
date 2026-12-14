@@ -1,0 +1,16 @@
+body.ds-refined{--ds-ease:cubic-bezier(.16,1,.3,1)}
+body.ds-pro-motion.ds-refined dialog[open]{animation:none!important}
+.ds-refined .pro-tilted{transform:perspective(900px) rotateX(var(--pro-rx,0deg)) rotateY(var(--pro-ry,0deg));transition:transform .18s ease-out;position:relative}
+.ds-refined .pro-tilted:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--pro-gx,50%) var(--pro-gy,50%),#ffffff12,transparent 65%);pointer-events:none}
+.pro-sparks{position:fixed;inset:0;pointer-events:none;z-index:2147483646;overflow:hidden}.pro-sparks i{position:absolute;height:4px;width:4px;border-radius:50%;background:#c9afff;box-shadow:0 0 5px #c9afff44}
+.ds-refined .hub-nav-group>summary:before{transition:rotate .2s var(--ds-ease)}
+.ds-refined .rail button .icon{transition:transform .18s var(--ds-ease)}
+.ds-refined .rail [data-settings]:hover .icon{transform:rotate(25deg)}
+.ds-refined .v58-account-actions [data-settings]:hover .icon{transform:rotate(25deg);transition:transform .25s}
+.ds-refined :is(.theme-card.active,[aria-pressed=true][data-reaction]){box-shadow:inset 0 0 0 1px var(--accent)}
+.ds-refined :is(.ui-conversation,.person,.nav-item){transition:background-color .14s,border-color .14s}
+.ds-refined #attachment-preview:not([hidden]){border-radius:12px;padding:8px;background:var(--hover)}
+.ds-refined :is(.topbar-tools button,.v58-account-actions button){border-radius:9px}
+.ds-refined :is(.theme-card,.hub-game-card,.cc-card){transition:transform .22s var(--ds-ease),border-color .15s}
+@media(prefers-reduced-motion:reduce){.ds-refined .pro-tilted{transform:none!important}.pro-sparks{display:none}}
+body.reduce-motion .pro-tilted,body[data-glass-motion=off] .pro-tilted{transform:none!important}

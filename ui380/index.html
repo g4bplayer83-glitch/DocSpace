@@ -1,0 +1,863 @@
+<!doctype html>
+
+<html lang="fr">
+
+  <head>
+
+    <meta charset="utf-8" />
+
+    <meta
+
+      name="viewport"
+
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+
+    />
+
+    <meta name="theme-color" content="#15171f" />
+
+    <meta
+
+      name="description"
+
+      content="Ton espace pour discuter, partager et jouer ensemble."
+
+    />
+
+    <title>DocSpace · Ensemble, même de loin</title>
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <link rel="stylesheet" href="/app.css?v=3.7.4" />
+
+    <link rel="stylesheet" href="/arcade.css?v=3.7.4-arcade-fix-3" />
+
+    <link rel="stylesheet" href="/features.css?v=3.7.13-1" />
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <link rel="stylesheet" href="/v37.css?v=3.7.4" />
+
+    <link rel="stylesheet" href="/v372.css?v=3.7.4" />
+
+    <link rel="stylesheet" href="/maintenance.css?v=3.7.4" />
+
+    <link rel="stylesheet" href="/v374.css?v=3.7.4-halloween-3" />
+
+    <link rel="stylesheet" href="/v375.css?v=3.7.13-1" />
+
+    <link rel="stylesheet" href="/hub375.css?v=3.7.13-1" />
+
+    <link rel="stylesheet" href="/ui375.css?v=3.7.13-1" />
+
+    <link rel="stylesheet" href="/tools376.css?v=3.7.13" />
+
+    <script src="/socket.io/socket.io.js" defer></script>
+
+    <script src="/boot376.js?v=3.7.13" defer></script>
+
+    <script src="/last-seen376.js?v=3.7.13" defer></script>
+
+    <script src="/test-ui-pro/app.js?v=pro-dec10-16" defer></script>
+
+    <script src="/tetris-core377.js?v=clash-2" defer></script>
+
+<script src="/clash-presentation.js?v=1" defer></script>
+
+  <script src="/test-ui-pro/tetris377.js?v=results-v5-20261211" defer></script>
+
+<script src="/hockey-physics377.js?v=3.7.13" defer></script>
+
+<script src="/hockey377.js?v=3.7.13" defer></script>
+
+<script src="/funkin377.js?v=3.7.13" defer></script>
+
+    <script src="/test-ui-pro/arcade.js?v=server-ai-20261211-1" defer></script>
+
+      <link rel="stylesheet" href="/upgrade377.css?v=3.7.13" />
+
+      <link rel="stylesheet" href="/tetris3712.css?v=3.7.13" />
+
+  <link rel="stylesheet" href="/community-v58.css?v=60.0.0" />
+
+  <link rel="stylesheet" href="/community-panels-v58.css?v=60.0.0" />
+
+<link rel="stylesheet" href="/community-account-v59.css?v=60.0.0" />
+
+<link rel="stylesheet" href="/voice-workspace-v60.css?v=60.0.0" />
+
+<link rel="stylesheet" href="/presence-v601.css?v=60.1.1" />
+
+<link rel="stylesheet" href="/space380.css?v=3.8.0" />
+
+<link rel="stylesheet" href="/noel26.css?v=1" />
+
+  <link rel="stylesheet" href="/clash-refonte.css?v=clash-4a" />
+
+<link rel="stylesheet" href="/pc-desk.css?v=1">
+
+<link rel="stylesheet" href="/test-ui-pro/liquidglass.css?v=1"><link rel="stylesheet" href="/test-ui-pro/pro-motion.css?v=1"><link rel="stylesheet" href="/test-ui-pro/v2/v2.css?v=2.0.0-test.14"><link rel="stylesheet" href="/tetris-ai-v2.css?v=2"><link rel="stylesheet" href="/bot-options-v4.css?v=5"></head>
+
+  <body class="docspace-v58">
+
+    <section id="session-loader" class="session-loader" aria-labelledby="session-loading-title">
+
+      <div class="session-loading-card"><span class="session-loading-mark" aria-hidden="true">◈</span><small>DOCSPACE</small><h1 id="session-loading-title">On se retrouve.</h1><p id="session-loading-text" role="status">Connexion à ton espace…</p><div class="session-loading-progress" aria-hidden="true"></div><div id="session-loading-actions" hidden><button id="session-retry" class="primary">Réessayer</button><button id="session-other-account">Changer de compte</button></div></div>
+
+    </section>
+
+    <section id="auth" class="auth-page" hidden>
+
+      <div class="auth-story">
+
+        <a class="brand" href="/">◈ <span>DocSpace</span></a
+
+        ><span class="eyebrow">TON PETIT COIN D’INTERNET</span>
+
+        <h1>Ensemble.<br />Même de loin<span>.</span></h1>
+
+        <p>
+
+          Un espace pour tes amis, tes idées et les parties qui se prolongent.
+
+        </p>
+
+        <div class="auth-preview">
+
+          <div class="preview-bubble">
+
+            <span class="avatar">M</span>
+
+            <div>
+
+              <strong>Mila <small>À l’instant</small></strong>
+
+              <p>On travaille un peu, puis une partie ?</p>
+
+            </div>
+
+          </div>
+
+          <div class="preview-bubble">
+
+            <span class="avatar mint">A</span>
+
+            <div>
+
+              <strong>Alex <small>À l’instant</small></strong>
+
+              <p>Ça me va 🙌</p>
+
+            </div>
+
+          </div>
+
+          <div class="preview-voice">
+
+            ◉ <span>Le salon est ouvert</span><span class="avatars">M A +</span>
+
+          </div>
+
+        </div>
+
+        <small>Discussions · Fichiers · Vocal · Arcade</small>
+
+      </div>
+
+      <div class="auth-card">
+
+        <span class="wordmark">◈ DocSpace</span>
+
+        <h2 id="auth-title">Content de te revoir.</h2>
+
+        <p id="auth-subtitle">Retrouve ton espace et tes conversations.</p>
+
+        <form id="auth-form">
+
+          <label
+
+            >Pseudo<input
+
+              id="login-name"
+
+              name="username"
+
+              autocomplete="username"
+
+              required
+
+              minlength="2"
+
+              maxlength="20"
+
+              pattern="[a-zA-Z0-9_.\-]+"
+
+              placeholder="Ton pseudo" /></label
+
+          ><label
+
+            >Mot de passe
+
+            <div class="password-field">
+
+              <input
+
+                id="login-password"
+
+                name="password"
+
+                type="password"
+
+                autocomplete="current-password"
+
+                required
+
+                maxlength="128"
+
+                placeholder="Ton mot de passe"
+
+              /><button
+
+                type="button"
+
+                id="show-password"
+
+                aria-label="Afficher le mot de passe"
+
+              >
+
+                ◉
+
+              </button>
+
+            </div></label
+
+          ><label id="confirm-wrap" hidden
+
+            >Confirmer le mot de passe<input
+
+              id="confirm-password"
+
+              type="password"
+
+              autocomplete="new-password"
+
+              maxlength="128"
+
+          /></label>
+
+          <label class="remember-login"><input id="remember-login" type="checkbox" checked> Rester connecté (30 jours)</label>
+
+          <p id="auth-error" class="error" role="alert"></p>
+
+          <button id="auth-submit" class="primary wide" type="submit">
+
+            Se connecter <span>→</span>
+
+          </button>
+
+        </form>
+
+        <form id="server-access-form" class="server-access-form" hidden>
+
+          <div class="server-access-head">
+
+            <strong>🔐 Serveur privé</strong>
+
+            <small id="server-access-message">Entre le code d’accès du serveur.</small>
+
+          </div>
+
+          <label
+
+            >Code d’accès au serveur<input
+
+              id="server-access-code"
+
+              name="serverAccessCode"
+
+              type="password"
+
+              autocomplete="off"
+
+              maxlength="80"
+
+              required
+
+              placeholder="Code d’accès" /></label
+
+          <small class="server-access-note">Après validation, l’accès est mémorisé sur ton compte. Tu n’auras plus à retaper le code tant qu’il ne change pas.</small>
+
+          <p id="server-access-error" class="error" role="alert"></p>
+
+          <button id="server-access-submit" class="primary wide" type="submit">
+
+            Entrer dans DocSpace <span>→</span>
+
+          </button>
+
+        </form>
+
+        <p class="auth-switch">
+
+          <span id="auth-switch-text">Tu nous rejoins ?</span>
+
+          <button id="auth-toggle" class="link">Créer un compte</button>
+
+        </p>
+
+        <small
+
+          >Pas d’adresse email à fournir. Garde ton mot de passe en lieu
+
+          sûr.</small
+
+        >
+
+      </div>
+
+    </section>
+
+    <div id="app" hidden>
+
+      <nav class="rail" aria-label="Espaces">
+
+        <button class="rail-logo" data-view="home" aria-label="Accueil DocSpace" title="Accueil">◈</button
+
+        ><button
+
+          data-view="dms"
+
+          aria-label="Messages privés"
+
+          title="Messages privés"
+
+          data-icon="chat"
+
+        ></button>
+
+        <div class="rail-divider"></div>
+
+        <button
+
+          data-view="channels"
+
+          class="server-icon active"
+
+          aria-label="Serveur DocSpace"
+
+        >
+
+          DS</button
+
+        ><button
+
+          data-view="files"
+
+          aria-label="Fichiers"
+
+          title="Fichiers"
+
+          data-icon="folder"
+
+        ></button
+
+        ><button
+
+          data-view="discover"
+
+          aria-label="Découvrir les applications"
+
+          title="Découvrir"
+
+          data-icon="game"
+
+        ></button>
+
+        
+
+        <button data-ai40-open hidden aria-label="Bot Discord IA" title="Bot Discord IA">🤖</button>
+
+        <div class="rail-grow"></div>
+
+        <button
+
+          data-settings
+
+          aria-label="Paramètres"
+
+          title="Paramètres"
+
+          data-icon="settings"
+
+        ></button>
+
+      </nav>
+
+      <button
+
+        class="drawer-shade"
+
+        id="drawer-shade"
+
+        aria-label="Fermer le menu"
+
+        hidden
+
+      ></button>
+
+      <aside class="sidebar" id="sidebar">
+
+        <header>
+
+          <strong id="sidebar-title">DocSpace</strong
+
+          ><button class="badge" data-feature="patches">3.7.13</button>
+
+        </header>
+
+        <div class="sidebar-scroll">
+
+          <button id="find-person" class="search-button">
+
+            <span data-icon="search"></span>Retrouver quelqu’un
+
+          </button>
+
+          <button id="docspace-music-v57" class="search-button" hidden>♫ Ma musique</button>
+
+          <div id="nav-list"></div>
+
+          <div id="voice-list"></div>
+
+        </div>
+
+        <div id="voice-panel" hidden>
+
+          <strong id="voice-status">Vocal connecté</strong>
+
+          <div class="voice-actions">
+
+            <button
+
+              id="mic-toggle"
+
+              aria-label="Couper le micro"
+
+              data-icon="mic"
+
+            ></button
+
+            ><button
+
+              id="audio-toggle"
+
+              aria-label="Couper le son"
+
+              data-icon="headphones"
+
+            ></button
+
+            ><button
+
+              id="voice-leave"
+
+              aria-label="Quitter le vocal"
+
+              data-icon="phone-off"
+
+            ></button>
+
+          </div>
+
+        </div>
+
+        <button class="self-card" data-settings>
+
+          <span id="self-avatar" class="avatar">D</span
+
+          ><span
+
+            ><strong id="self-name">Mon compte</strong
+
+            ><small id="self-status">Disponible</small></span
+
+          ><span data-icon="settings"></span>
+
+        </button>
+
+      </aside>
+
+      <main id="main">
+
+        <header class="topbar">
+
+          <button
+
+            id="menu-toggle"
+
+            class="mobile-only icon-button"
+
+            aria-label="Ouvrir le menu"
+
+            data-icon="menu"
+
+          ></button>
+
+          <div class="view-heading">
+
+            <span id="view-symbol">#</span>
+
+            <div>
+
+              <strong id="view-title">général</strong
+
+              ><small id="view-description"
+
+                >Les discussions commencent ici.</small
+
+              >
+
+            </div>
+
+          </div>
+
+          <span id="connection-state" class="connection">Connexion…</span
+
+          ><button
+
+            id="members-toggle"
+
+            class="icon-button"
+
+            aria-label="Afficher les membres"
+
+            data-icon="users"
+
+          ></button>
+
+        </header>
+
+        <div id="workspace">
+
+          <section id="conversation">
+
+            <div
+
+              id="message-list"
+
+              role="log"
+
+              aria-label="Messages"
+
+              aria-live="polite"
+
+            ></div>
+
+            <button id="new-messages" class="floating-pill" hidden>
+
+              Nouveaux messages ↓
+
+            </button>
+
+            <div id="typing" aria-live="polite"></div>
+
+            <div id="reply-preview" hidden></div>
+
+            <form id="composer">
+
+              <button type="button" class="icon-button" id="attach-button" title="Ajouter au message" aria-label="Ajouter au message" aria-expanded="false"><span data-icon="plus"></span></button><input id="file-input" type="file" hidden /><textarea
+
+                id="message-input"
+
+                rows="1"
+
+                maxlength="500"
+
+                placeholder="Envoyer un message dans #général"
+
+                aria-label="Ton message"
+
+              ></textarea
+
+              ><button type="button" id="gif-button" class="icon-button composer-media-button" aria-label="Choisir un GIF" title="GIF">GIF</button><button type="button" id="sticker-button" class="icon-button composer-media-button" aria-label="Choisir un sticker" title="Stickers">▱</button><button
+
+                type="button"
+
+                id="emoji-button"
+
+                class="icon-button"
+
+                aria-label="Choisir un emoji"
+
+                data-icon="smile"
+
+              ></button
+
+              ><button
+
+                type="submit"
+
+                class="send-button"
+
+                aria-label="Envoyer"
+
+                data-icon="send"
+
+              ></button>
+
+            </form>
+
+            <div id="attachment-preview" hidden></div>
+
+            <small class="composer-hint"
+
+              >Entrée pour envoyer · Maj + Entrée pour une nouvelle ligne</small
+
+            >
+
+          </section>
+
+          <section id="page" hidden></section>
+
+          <aside id="members" class="members"></aside>
+
+        </div>
+
+      </main>
+
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+
+        <button data-view="home" aria-label="Accueil"><span data-icon="home"></span><small>Accueil</small></button>
+
+        <button data-view="channels" aria-label="Discussions"><span data-icon="chat"></span><small>Discussions</small></button>
+
+        <button data-view="discover" aria-label="Découvrir"><span data-icon="game"></span><small>Découvrir</small></button>
+
+        <button data-view="files" aria-label="Fichiers"><span data-icon="folder"></span><small>Fichiers</small></button>
+
+        
+
+        <button data-ai40-open hidden aria-label="Bot Discord IA"><span>🤖</span><small>Bot IA</small></button>
+
+        <button data-settings aria-label="Profil"><span data-icon="users"></span><small>Profil</small></button>
+
+      </nav>
+
+    </div>
+
+    <dialog id="settings-dialog" class="settings-dialog">
+
+      <header>
+
+        <div>
+
+          <span class="eyebrow">À TA FAÇON</span>
+
+          <h2>Paramètres</h2>
+
+        </div>
+
+        <button
+
+          class="icon-button"
+
+          data-close-dialog
+
+          aria-label="Fermer les paramètres"
+
+          data-icon="close"
+
+        ></button>
+
+      </header>
+
+      <nav id="settings-tabs" aria-label="Catégories des paramètres">
+
+        <button data-tab="profile">Profil</button
+
+        ><button data-tab="account">Compte</button
+
+        ><button data-tab="appearance">Apparence</button
+
+        ><button data-tab="voice">Voix</button
+
+        ><button data-tab="plus">DocSpace Plus</button>
+
+      </nav>
+
+      <div id="settings-content"></div>
+
+    </dialog>
+
+    <dialog id="person-dialog">
+
+      <header>
+
+        <h2>Retrouver quelqu’un</h2>
+
+        <button
+
+          class="icon-button"
+
+          data-close-dialog
+
+          aria-label="Fermer"
+
+          data-icon="close"
+
+        ></button>
+
+      </header>
+
+      <form id="person-form">
+
+        <label
+
+          >Pseudo exact<input
+
+            id="person-name"
+
+            required
+
+            maxlength="20"
+
+            placeholder="Le pseudo de ton ami"
+
+            autocomplete="off" /></label
+
+        ><button class="primary">Ouvrir la conversation</button>
+
+      </form>
+
+    </dialog>
+
+    <dialog id="emoji-dialog">
+
+      <header>
+
+        <h2>Un peu de couleur</h2>
+
+        <button
+
+          class="icon-button"
+
+          data-close-dialog
+
+          aria-label="Fermer"
+
+          data-icon="close"
+
+        ></button>
+
+      </header>
+
+      <div id="emoji-grid"></div>
+
+    </dialog>
+
+    <div id="toast" role="status" hidden></div>
+
+    <div id="remote-audio"></div>
+
+    <script src="/voice.js?v=60.0.0" defer></script>
+
+    <script src="/test-ui-pro/features.js?v=pro-dec10-20" defer></script>
+
+    <script src="/test-ui-pro/sounds.js?v=21" defer></script>
+
+    <script src="/test-ui-pro/social.js?v=2.0.0-test.12" defer></script>
+
+    <script src="/update-progress379.js?v=3.7.13" defer></script>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <script src="/v37.js?v=3.7.13-1" defer></script>
+
+    
+
+    <script src="/v375.js?v=3.7.13-1" defer></script>
+
+    <script src="/test-ui-pro/hub375.js?v=21" defer></script>
+
+    <script src="/channel-editor375.js?v=3.7.13-1" defer></script>
+
+    <script src="/ui375.js?v=3.7.13-1" defer></script>
+
+    <script src="/test-ui-pro/tools376.js?v=2.0.0-test.12" defer></script>
+
+    <script src="/cinema376.js?v=3.7.13" defer></script>
+
+    <script src="/season377.js?v=3.7.13" defer></script>
+
+    
+
+  <script src="/music-link-v57.js?v=57.0" defer></script>
+
+  <script src="/test-ui-pro/community-v58.js?v=pro-dec10-1" defer></script>
+
+  <script src="/test-ui-pro/community-dock-v58.js?v=2.0.0-test.12" defer></script>
+
+<script src="/community-account-v59.js?v=noel26" defer></script>
+
+<script src="/voice-workspace-v60.js?v=60.0.0" defer></script>
+
+<script src="/presence-v601.js?v=60.1.1" defer></script>
+
+<script src="/test-ui-pro/space380.js?v=2.0.0-test.12" defer></script>
+
+<script src="/community-role-editor.js?v=roles-owner-2" defer></script><script src="/test-ui-pro/liquidglass.js?v=1" defer></script><script src="/test-ui-pro/pro-motion.js?v=1" defer></script><script type="module" src="/test-ui-pro/v2/v2.js?v=2.0.0-test.21"></script><link rel="stylesheet" href="/test-ui-pro/polish6.css?v=6"><script src="/test-ui-pro/polish6.js?v=7b" defer></script><link rel="stylesheet" href="/test-ui-pro/polish7.css?v=7b"><link rel="stylesheet" href="/test-ui-pro/polish8.css?v=8"><link rel="stylesheet" href="/test-ui-pro/polish9.css?v=9b"><link rel="stylesheet" href="/test-ui-pro/polish10.css?v=10b"><link rel="stylesheet" href="/test-ui-pro/polish11.css?v=11"><link rel="stylesheet" href="/test-ui-pro/polish12.css?v=12"><link rel="stylesheet" href="/test-ui-pro/polish13.css?v=13"><link rel="stylesheet" href="/test-ui-pro/polish14.css?v=14"><link rel="stylesheet" href="/test-ui-pro/polish15.css?v=15"><link rel="stylesheet" href="/test-ui-pro/polish16.css?v=16b"><link rel="stylesheet" href="/test-ui-pro/polish19.css?v=19"><link rel="stylesheet" href="/test-ui-pro/polish20.css?v=20b"><script defer src="/arcade-layout-v2.js?v=2"></script></body>
+
+</html>
+
+<link rel="stylesheet" href="/test-ui-pro/polish21.css?v=21f">
+
+<link rel="stylesheet" href="/test-ui-pro/polish22.css?v=22">
+
+<style>body.ds-v2 .test-banner,body.ds-v2 a[href="/"][title="Interface de test utilisant les vraies données du serveur"]{display:none!important}</style>

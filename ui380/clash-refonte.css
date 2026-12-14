@@ -1,0 +1,193 @@
+/* Community and Tetris Clash layout */
+.clash-management-ready :is(.rail,.mobile-nav,.v58-app-links) :is([data-minecraft-entry],[data-ai40-open],[data-v58-studio],.v58-admin){
+  display:none!important
+}
+.clash-management-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.clash-management-grid button{display:grid;gap:6px;text-align:left;min-height:76px;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:12px;color:var(--text)}
+.clash-management-grid small{color:var(--muted)}
+.clash-management-grid button:hover{border-color:var(--accent,#8475ff)}
+.hub-arcade .hub-game-grid{grid-template-columns:minmax(0,1fr)}
+.hub-arcade .hub-game-card{display:grid;grid-template-columns:minmax(120px,26%) minmax(0,1fr)}
+.hub-arcade .hub-game-cover{height:100%;min-height:110px}
+.hub-arcade .ds-lobby-browser{border:1px solid var(--border);border-radius:16px;padding:clamp(12px,2vw,24px);background:var(--panel)}
+.hub-arcade .ds-lobby-heading{gap:12px;flex-wrap:wrap}
+.hub-arcade .ds-lobby-card{border-radius:10px}
+.hub-arcade .ds-lobby-filters select[hidden]{display:none}
+.ds-rank-table{font-variant-numeric:tabular-nums}
+.ds-progress-leader-head{display:flex;gap:10px;flex-wrap:wrap}
+
+#dsStageTetris :is(.ts-panel,.ts-score-panel,.ts-rival){border-radius:12px}
+#dsStageTetris .ts-board-wrap{border-radius:8px;overflow:hidden;max-width:100%}
+
+@media not (pointer:coarse){
+  #dsStageTetris .ts-touch{display:none!important}
+}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  #app .mobile-nav{display:none!important}
+}
+@media (max-width:520px){
+  .hub-arcade .hub-game-card{grid-template-columns:minmax(0,1fr)}
+  .hub-arcade .ds-lobby-join-code{flex-wrap:wrap}
+}
+
+.clash-difficulty{color:var(--muted);font-size:12px;line-height:1.5;margin:12px 0 0}
+@media(min-width:900px){
+ #app :is(.rail,.sidebar,#members){border-color:var(--border)}
+ #app .sidebar-scroll .nav-item{border-radius:7px}
+ #app .sidebar-scroll .nav-item:is(:hover,.active){background:var(--panel)}
+ .hub-arcade>.hub-discover-section,.hub-arcade>#dsArcadeLobbyRoot{min-width:0}
+}
+
+/* Clash desktop and compact layouts share the same height-locked board. */
+#dsStageTetris {
+  --ts-surface: color-mix(in srgb, var(--panel) 90%, #767cbe 10%);
+  --ts-accent: hsl(var(--ts-stage-hue, 245) 85% 76%);
+}
+#dsStageTetris .ds-game-topbar {
+  background: var(--ts-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+#dsStageTetris .ds-game-topbar :is(.ds-game-btn,.ds-game-input) { border-radius: 7px; }
+#dsStageTetris .ts-arena {
+  align-items: start;
+  grid-template-columns: minmax(66px,100px) minmax(0,430px) minmax(62px,82px) minmax(148px,190px);
+  gap: clamp(6px,1vw,14px);
+  max-width: 865px;
+}
+#dsStageTetris :is(.ts-panel,.ts-score-panel,.ts-rival) { background: var(--ts-surface); }
+#dsStageTetris .ts-board-wrap {
+  box-sizing: border-box;
+  width: min(100%,var(--ts-board-width,240px));
+  border: 1px solid color-mix(in srgb, var(--ts-accent) 55%, #303340);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--ts-accent) 12%, transparent);
+}
+#dsStageTetris #dsTetrisCanvas { display:block; width:100%; height:auto; max-height:none; aspect-ratio:auto; }
+#dsStageTetris .ts-field-caption { display:none; }
+#dsStageTetris .ts-score { margin: 8px 0 14px; }
+#dsStageTetris .ts-stats { gap: 8px 10px; }
+#dsStageTetris .ts-score strong { font-size: clamp(23px,3vw,32px); }
+#dsStageTetris .ts-overlay,
+#dsStageTetris .ts-level-banner {
+  border: 1px solid color-mix(in srgb, var(--ts-accent) 58%, transparent);
+  border-radius: 9px;
+  background: rgba(20,19,35,.78);
+  color: #f5f2ff;
+  padding: 8px 4px;
+}
+#dsStageTetris .ts-level-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 94%;
+  transform: translate(-50%,-45%);
+  text-align: center;
+  font-size: clamp(10px,1.45vw,15px);
+  line-height: 1.25;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+#dsStageTetris .ts-level-banner.visible { opacity: 1; transform: translate(-50%,-50%); }
+@media (max-height: 760px) {
+  #dsStageTetris .ts-instructions p { line-height: 1.35; margin: 6px 0; }
+  #dsStageTetris #dsTsNextQueue .ts-piece-preview { width: 34px; margin: 7px auto; }
+}
+@container (max-width: 640px) {
+  #dsStageTetris .ts-arena { grid-template-columns: minmax(34px,64px) minmax(0,1fr) minmax(34px,64px); max-width: 520px; }
+  #dsStageTetris .ts-score-panel { grid-column: 1/-1; grid-row: 3; margin-top: 0; }
+  #dsStageTetris :is(.ts-left,.ts-right) .ts-panel:not(.ts-instructions) { padding: 6px 3px; }
+  #dsStageTetris :is(.ts-left,.ts-right) .ts-piece-preview { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dsStageTetris .ts-level-banner { transition: none; }
+}
+
+.hub-arcade :is(.hub-game-card,.ds-lobby-card,.ds-progress-panel) {
+  background: color-mix(in srgb, var(--panel) 93%, #7976b3 7%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.hub-arcade :is(.ds-lobby-filters,.ds-lobby-join-code) { gap: 8px; }
+.hub-arcade .ds-lobby-card:hover { border-color: var(--accent,#8475ff); }
+
+#docspace-release-news {
+  width: min(520px,calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: 5px;
+  overflow: auto;
+  border: 2px solid #ffe2a1;
+  border-radius: 28px;
+  background: linear-gradient(150deg,#ffefb4,#b67cf2 48%,#6251bb);
+  color: #2a2045;
+  box-shadow: 0 0 0 5px #503976, 0 22px 60px #140a26c9;
+  animation: ds-news-pop 450ms cubic-bezier(.24,1.35,.58,1) both;
+}
+#docspace-release-news::backdrop { background: #160d2b9e; }
+.ds-news-frame {
+  position: relative;
+  padding: 12px 17px 18px;
+  border-radius: 21px;
+  background: radial-gradient(ellipse at top,#fff7f0,#efe4ff 73%);
+  border: 2px solid #fff;
+}
+.ds-news-frame header {
+  min-height: 48px; display: grid; grid-auto-flow: column; justify-content: center;
+  align-items: center; gap: 8px; font-size: 17px; font-weight: 900;
+  background: url('/news-art/ruban.png') center / min(225px,100%) 42px no-repeat;
+}
+.ds-news-frame header span { color: #7751ad; font-size: 11px; }
+.ds-news-close {
+  position: absolute; top: 7px; right: 7px; width: 34px; height: 34px;
+  border-radius: 50%; border: 2px solid white; background: #6c4599;
+  color: white; font-size: 22px; line-height: 1;
+}
+.ds-news-body {
+  margin-top: 8px; padding: 14px; border: 1px solid #c8b0e9;
+  background: #ffffffd9; border-radius: 16px;
+}
+.ds-news-body small { color: #634a8a; font-weight: 750; }
+.ds-news-body h2 { margin: 4px 0 10px; font-size: clamp(18px,4vw,26px); }
+.ds-news-body ul { margin: 0 0 16px; padding: 14px 0 0 20px; line-height: 1.45; background: url('/news-art/intercalaire.png') left top / min(150px,100%) 10px no-repeat; }
+.ds-news-body li+li { margin-top: 5px; }
+@keyframes ds-news-pop {
+  0% { opacity: 0; transform: translateY(24px) scale(.82); }
+  70% { opacity: 1; transform: translateY(-4px) scale(1.025); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { #docspace-release-news { animation: none; } }
+
+.clash-home-actions, .ts-ready-members { display:flex; flex-wrap:wrap; gap:8px; }
+.clash-home-score { padding:10px 14px; margin:12px 0; border:1px solid var(--border); border-radius:10px; background:var(--panel); }
+.ts-ready-room {
+  position:absolute; inset:0; z-index:2; overflow:auto;
+  background:#161625f5; color:#f5f3ff; padding: min(8%,14px);
+}
+.ts-ready-room[hidden] { display:none; }
+.ts-ready-room h3 { font-size: 13px; margin:0 0 10px; }
+.ts-ready-members { display:grid; margin-bottom:10px; }
+.ts-ready-members>div { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:5px; background:#292743; border-radius:7px; font-size:12px; }
+.ts-ready-members small { color:#c9c4df; }
+.ts-lobby-avatar { width:24px; height:24px; display:grid; place-items:center; border-radius:50%; background:#6857ac; color:white; object-fit:cover; }
+.ts-ready-room button { width:100%; }
+.clash-result-details { display:flex; flex-wrap:wrap; gap:10px; color:var(--muted); margin:10px 0; }
+.clash-rank-self { margin:8px 0; padding:9px; border:1px solid var(--border); border-radius:8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-arcade-result-backdrop:not([hidden])>.ds-arcade-result { animation:ds-news-pop 230ms ease-out both; }
+}
+
+#dsClashShader { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:screen; }
+#dsClashShader[hidden] { display:none; }
+#dsStageTetris :is(.ts-overlay,.ts-level-banner) { z-index:1; }
+.clash-replay { width:min(560px,94vw); max-height:94dvh; padding:14px; background:var(--panel,#222237); color:var(--text,#fff); border:1px solid var(--border,#5f577d); border-radius:16px; }
+.clash-replay::backdrop { background:#100c20bf; }
+.clash-replay :is(header,footer) { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.clash-replay h2 { margin:0; font-size:17px; }
+.clash-replay canvas { display:block; height:min(58dvh,530px); width:auto; max-width:100%; margin:10px auto; }
+.clash-replay input { width:100%; }
+@media(max-width:560px) {
+ #dsStageTetris :is(#dsClashReplay,#dsClashEffects) { grid-row:auto; min-width:0; }
+}
+.clash-replay-tools { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; min-width:0; } .clash-replay-tools>* { max-width:100%; }

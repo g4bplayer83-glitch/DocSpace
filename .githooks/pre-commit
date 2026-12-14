@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+node scripts/check-public.cjs
+if git grep --cached -IlE 'BEGIN ([A-Z]+ )?PRIVATE KEY|github_pat_[[:alnum:]_]{30,}|gh[pousr]_[[:alnum:]]{30,}|AKIA[A-Z0-9]{16}|sk-[[:alnum:]_-]{32,}' -- ':!scripts/check-public.cjs'; then
+  echo "Possible credential in the index. Remove it before committing." >&2
+  exit 1
+else
+  test "$?" -eq 1
+fi

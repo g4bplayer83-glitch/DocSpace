@@ -1,0 +1,63 @@
+/* Smooth menu lifecycle includes discrete hidden/display transitions on supporting engines. */
+body.ds-refined :is(.popover,[role=menu],.v59-submenu){border:1px solid color-mix(in srgb,var(--accent,#b49adb) 25%,var(--border));border-radius:16px;padding:8px;box-shadow:0 18px 60px #0005,inset 0 1px #ffffff12;background:color-mix(in srgb,var(--panel,#282332) 96%,transparent);backdrop-filter:blur(20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow:auto}
+body.ds-refined :is(.popover,[role=menu],.v59-submenu) button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:40px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--text);transition:background-color 160ms ease,color 160ms ease,translate 180ms cubic-bezier(.075,.82,.165,1)}
+body.ds-refined :is(.popover,[role=menu],.v59-submenu) button:hover{background:var(--hover);translate:2px 0}
+body.ds-refined :is(.popover,[role=menu],.v59-submenu) button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;background:var(--hover)}
+body.ds-refined #feature-menu .quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+body.ds-refined #feature-menu .quick-reactions{display:flex;gap:4px;padding-bottom:8px}
+body.ds-refined #feature-menu .quick-reactions button{justify-content:center;padding:6px;min-width:36px;width:auto}
+body.ds-refined #feature-menu :is(.menu-label,small){display:block;color:var(--muted);padding:8px 12px;font-size:11px;letter-spacing:.03em}
+body.ds-refined #feature-menu .menu-divider{height:1px;background:var(--border);margin:7px}
+body.ds-refined #feature-menu .danger{color:#ff9eaa}
+.v2-menu-signature{padding:3px 4px 8px;font-size:14px;font-weight:650}
+@media(prefers-reduced-motion:no-preference){
+body.ds-refined:not([data-glass-motion=off]):not(.reduce-motion) :is(.popover,[role=menu],.v59-submenu){opacity:1;transform:translateY(0) scale(1);transform-origin:top right;transition:opacity 180ms ease,transform 220ms cubic-bezier(.075,.82,.165,1),display 220ms allow-discrete,overlay 220ms allow-discrete}
+body.ds-refined:not([data-glass-motion=off]):not(.reduce-motion) :is(.popover,[role=menu],.v59-submenu)[hidden]{opacity:0;transform:translateY(6px) scale(.98);pointer-events:none}
+@starting-style{body.ds-refined :is(.popover,[role=menu],.v59-submenu):not([hidden]){opacity:0;transform:translateY(6px) scale(.98)}}
+body.ds-refined:not([data-glass-motion=off]):not(.reduce-motion) dialog{transition:opacity 180ms ease,display 180ms allow-discrete,overlay 180ms allow-discrete}
+body.ds-refined dialog:not([open]){opacity:0}
+}
+/* Keep the score strip ABOVE the field for every container size. */
+body.ds-refined #dsStageTetris .ts-arena{grid-template-columns:minmax(46px,88px) minmax(0,430px) minmax(46px,76px);max-width:760px;gap:10px;justify-content:center}
+body.ds-refined #dsStageTetris .ts-score-panel{grid-column:1/-1!important;grid-row:1!important;display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3fr);gap:8px 16px;align-items:center;padding:10px 14px}
+body.ds-refined #dsStageTetris .ts-score-panel>.ts-eyebrow{grid-column:1;grid-row:1;font-size:10px}
+body.ds-refined #dsStageTetris .ts-score{grid-column:1;grid-row:2;margin:0;display:flex;gap:8px;align-items:baseline}
+body.ds-refined #dsStageTetris .ts-score strong{font-size:clamp(20px,3vw,30px)}
+body.ds-refined #dsStageTetris .ts-stats{grid-column:2;grid-row:1/3;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;font-size:12px}
+body.ds-refined #dsStageTetris .ts-stats small{font-size:9px;white-space:normal}
+body.ds-refined #dsStageTetris .ts-score-panel>:is(.ds-game-status,.clash-difficulty){display:none}
+body.ds-refined #dsStageTetris .clash-replay-tools{grid-column:1/-1;margin:0;display:flex;gap:6px;flex-wrap:wrap}
+body.ds-refined #dsStageTetris .ts-online{grid-column:1;min-width:0;font-size:11px}
+body.ds-refined #dsStageTetris .ts-bonus{grid-column:2;display:flex;gap:8px;align-items:center;margin:0;font-size:11px}
+body.ds-refined #dsStageTetris .ts-bonus small{display:none}
+body.ds-refined #dsStageTetris .ts-left{grid-column:1;grid-row:2}
+body.ds-refined #dsStageTetris .ts-field{grid-column:2;grid-row:2;min-width:0}
+body.ds-refined #dsStageTetris .ts-right{grid-column:3;grid-row:2}
+body.ds-refined #dsStageTetris .ts-touch{grid-column:1/-1;grid-row:3}
+@container(max-width:640px){body.ds-refined #dsStageTetris .ts-arena{grid-template-columns:minmax(34px,52px) minmax(0,1fr) minmax(34px,52px);gap:6px}body.ds-refined #dsStageTetris .ts-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}body.ds-refined #dsStageTetris .ts-score-panel{padding:8px;gap:6px;grid-template-columns:minmax(90px,1fr) minmax(0,2fr)}body.ds-refined #dsStageTetris .clash-replay-tools :is(button,select){min-height:28px;font-size:10px}body.ds-refined #dsStageTetris .ts-instructions p{display:none}body.ds-refined #dsStageTetris .ts-bonus{flex-wrap:wrap}}
+
+body.ds-refined #dsStageTetris .ts-score-panel{min-height:0;gap:4px 14px}
+.v2-tetris-options{position:relative;font-size:12px;margin-left:auto}
+.v2-tetris-options>summary{cursor:pointer;list-style:none;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel)}
+.v2-tetris-options[open]>summary{border-color:var(--accent)}
+.v2-tetris-options-body{position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(320px,75vw);max-height:55dvh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;box-shadow:0 12px 40px #0006;display:grid;gap:12px}
+.v2-tetris-options-body .ts-bonus{display:grid!important;grid-template-columns:1fr 1fr!important}
+.v2-tetris-options-body .clash-difficulty{display:block!important}
+body.ds-refined #dsStageTetris .ts-right .ts-piece-preview{max-width:42px;width:100%;margin-inline:auto}
+@container(max-width:640px){body.ds-refined #dsStageTetris .ts-instructions small{display:none}body.ds-refined #dsStageTetris .ts-instructions button{padding:4px 1px;width:100%;font-size:10px}body.ds-refined #dsStageTetris .ts-right .ts-piece-preview{max-width:32px}body.ds-refined #dsStageTetris .ts-panel>small{font-size:8px}}
+@media(prefers-reduced-motion:no-preference){body:not(.reduce-motion):not([data-glass-motion=off]) .v2-tetris-options[open] .v2-tetris-options-body{animation:v2-smooth-reveal 220ms cubic-bezier(.075,.82,.165,1) both}}
+
+@media(max-width:760px){
+body.ds-refined #app{height:100dvh!important;max-height:100dvh!important;padding-bottom:0!important;overflow:hidden}
+body.ds-refined #main{flex:1 1 0;min-height:0;overflow:hidden}
+body.ds-refined .mobile-nav{flex:0 0 auto;margin-top:auto;padding-bottom:max(5px,env(safe-area-inset-bottom));min-height:58px;box-sizing:border-box;width:100%}
+body.ds-refined #page{min-height:0;overflow:auto;overscroll-behavior-y:contain}
+body.ds-refined #conversation{min-height:0;flex:1;overflow:hidden}
+body.ds-refined #message-list{min-height:0;overscroll-behavior-y:contain}
+body.ds-refined #composer{flex-shrink:0}
+body.ds-refined #dsStageTetris .ds-game-topbar select{min-width:110px;flex:1}
+body.ds-refined #dsStageTetris .ds-game-topbar{gap:6px;padding:8px}
+body.ds-refined #dsStageTetris .ds-game-topbar h2{flex-basis:100%}
+}
+
+@media(max-width:760px){body.ds-refined :is(#message-list,.sidebar-scroll){touch-action:pan-y pinch-zoom}}

@@ -1,0 +1,16 @@
+@media(max-width:760px){
+body.ds-v2 .message{padding-block:5px!important;gap:8px!important}
+body.ds-v2 .message>.avatar{width:30px!important;height:30px!important;min-width:30px!important}
+body.ds-v2 .message-content{font-size:14px!important;line-height:1.45}
+body.ds-v2 #composer{min-height:44px!important;padding:4px!important}
+body.ds-v2 .mobile-nav{min-height:52px!important;padding-top:1px!important}
+body.ds-v2 .mobile-nav button{min-height:42px!important;font-size:10px}
+body.ds-v2 .v2-notice-hero{padding:10px;gap:8px}
+body.ds-v2 .v2-notice-hero h2{font-size:18px;margin:0}
+body.ds-v2 .v2-notice-hero small{display:none}
+body.ds-v2 .v2-notice-filters{display:flex;gap:4px;overflow-x:auto;flex-wrap:nowrap}
+body.ds-v2 .v2-notice-filters button{flex:0 0 auto;padding:7px 10px;min-height:36px;font-size:12px}
+body.ds-v2 .v2-notice-empty{padding:16px}
+body.ds-v2 #feature-body{padding:12px}
+}
+#feature-body[data-v2-stable-filter]{opacity:1!important;transform:none!important}

@@ -1,0 +1,18 @@
+.ds-v2 #toast{left:auto;top:auto;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));transform:none;max-width:min(360px,calc(100vw - 32px));border-radius:14px;box-shadow:0 12px 35px #0005}
+.ds-v2 .topbar-tools #notifications-button{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right));width:44px;height:44px;z-index:10;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 26px #0005}
+.ds-v2 #toast{bottom:76px}
+
+.ds-v2 #control-center-dialog{background:var(--panel);color:var(--text);border-color:var(--border)}
+.ds-v2 #control-center-dialog :is(.cc-head,.cc-content){background:var(--panel);color:var(--text)}
+.ds-v2 #control-center-dialog :is(.cc-card,.cc-stat,.cc-table-wrap,.cc-tabs){background:color-mix(in srgb,var(--panel) 90%,var(--accent) 10%);border-color:var(--border)}
+.ds-v2 #control-center-dialog .cc-tabs button{min-height:40px;border-radius:10px}
+.ds-v2 #control-center-dialog .cc-tabs button.active{background:var(--hover);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+.v2-admin-outline{position:fixed;z-index:9;pointer-events:none;border:2px solid var(--accent);border-radius:10px;transform-origin:top left;box-sizing:border-box}
+.ds-v2 #message-list{touch-action:pan-y pinch-zoom}
+@media(max-width:760px){.ds-v2 .topbar-tools #notifications-button{bottom:calc(68px + env(safe-area-inset-bottom));right:12px}.ds-v2 #toast{bottom:calc(120px + env(safe-area-inset-bottom))}}
+@media(max-width:700px){}
+
+.ds-v2 .ds-arcade-result{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:clamp(14px,4vw,25px);max-height:calc(100dvh - 38px);overflow:auto}
+.ds-v2 .ds-arcade-result :is(button,a){min-height:40px}
+.ds-v2 .clash-result-details{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px}
+.ds-v2 .clash-result-details>*{background:var(--hover);padding:7px 10px;border-radius:8px}

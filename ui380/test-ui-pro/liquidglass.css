@@ -1,0 +1,63 @@
+/* DocSpace · Liquid Twilight. CSS material inspired by Liquid Glass UI.
+   Scoped to the optional theme; no React/WebGL renderer or backend changes. */
+body.docspace-v58.ds-refined{--v58-rail:68px;--v58-side:248px;--v58-members:256px;--ds-ease:cubic-bezier(.16,1,.3,1)}
+.ds-refined :is(button,input,textarea,select){border-radius:10px}
+.ds-refined button{transition:background-color .14s,border-color .14s,transform .12s,opacity .14s}
+.ds-refined button:active:not(:disabled){transform:scale(.975)}
+.ds-refined button:disabled{cursor:not-allowed;transform:none;opacity:.5}
+.ds-refined :is(button,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ds-refined :is(input,textarea,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ds-refined .rail button{width:44px;height:44px;min-height:44px}
+.ds-refined :is(.nav-item,.hub-nav-channel){border-radius:8px}
+.ds-refined .message{border-radius:6px}
+.ds-refined #composer{border-radius:18px;transition:border-color .15s,background-color .15s}
+.ds-refined #composer:focus-within{border-color:var(--accent)}
+.ds-refined :is(.theme-card,.v58-tools-grid button,.clash-management-grid button){min-height:48px}
+.ds-refined :is(.cc-shell,.hub-panel,.mc-panel){border-radius:14px}
+.ds-refined dialog:not(.ai40-dialog){border-radius:18px;box-shadow:0 24px 80px #0006}
+.ds-refined .ds-appearance-tools{margin:18px 0;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--hover)}
+.ds-refined .ds-appearance-tools h4{margin:0 0 6px}.ds-refined .ds-appearance-tools p{font-size:12px;color:var(--muted)}
+.ds-refined .ds-appearance-tools select{min-width:120px;max-width:100%}
+.ds-refined .ds-material-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+body.docspace-v58[data-theme=liquidglass]{--bg:#18151f!important;--panel:#25212e!important;--rail:#1b1824!important;--hover:#383142!important;--border:#ffffff20!important;--text:#f4f0fa!important;--muted:#c0b7ce!important;--accent:#c0aaff!important;--button:#7958cb!important;--green:#73d8b2;color-scheme:dark;background:#18151f;isolation:isolate}
+body[data-theme=liquidglass]:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 9% 85%,#ba734f55,transparent 58%),radial-gradient(ellipse at 92% 10%,#8462d75c,transparent 55%),linear-gradient(120deg,#201920,#171623)}
+.ds-depth-scene{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;perspective:1100px;display:none}
+body[data-theme=liquidglass] .ds-depth-scene{display:block}
+.ds-depth-scene i{position:absolute;border-radius:26%;width:min(48vw,620px);aspect-ratio:1;right:-16%;top:-19%;background:linear-gradient(140deg,#d9bcff18,#7143c41a 45%,#231d3633);border:1px solid #d5b9ff24;box-shadow:inset 0 2px #ffffff20,35px 45px 80px #0003;transform:rotateX(28deg) rotateY(-27deg) rotateZ(31deg)}
+.ds-depth-scene i:nth-child(2){width:min(46vw,580px);left:-18%;top:43%;background:linear-gradient(150deg,#eac49c18,#b1794f12);transform:rotateX(30deg) rotateY(25deg) rotateZ(-28deg);border-radius:50%}
+.ds-depth-scene i:nth-child(3){width:30vw;right:13%;top:68%;opacity:.5;transform:rotateX(45deg) rotateZ(45deg)}
+.ds-refined[data-theme=liquidglass] #app{background:transparent}
+.ds-refined[data-theme=liquidglass] :is(#sidebar,.rail,#members){background:#25212ef2}
+.ds-refined[data-theme=liquidglass] .rail{border-right-color:#ffffff12}
+.ds-refined[data-theme=liquidglass] .rail button{background:linear-gradient(145deg,#ffffff12,#ffffff03);border:1px solid #ffffff14;box-shadow:inset 0 1px #ffffff12;color:#d4c7e4}
+.ds-refined[data-theme=liquidglass] .rail button.active{background:linear-gradient(145deg,#a781ed,#6845a9);color:#fff;border-color:#e2c5ff66;box-shadow:inset 0 1px #ffffff55,0 5px 16px #7944c333}
+.ds-refined[data-theme=liquidglass] .v58-titlebar{background:linear-gradient(110deg,#c59ab826,#b6a2ee12);border-bottom-color:#ffffff24;box-shadow:inset 0 1px #ffffff16}
+.ds-refined[data-theme=liquidglass] :is(.nav-item.active,.hub-nav-channel.active){background:linear-gradient(110deg,#9372bd4d,#a589e533);box-shadow:inset 0 0 0 1px #cba4ff44,inset 0 1px #ffffff1a;color:#fff}
+.ds-refined[data-theme=liquidglass] :is(.topbar,#sidebar>header){background:linear-gradient(#ffffff08,#ffffff01);border-color:#ffffff16}
+.ds-refined[data-theme=liquidglass] #composer{background:linear-gradient(120deg,#ceb8e21f,#b19ce126),#292333;border-color:#ddc8ff55;box-shadow:inset 0 1px #ffffff35,0 8px 22px #0002}
+.ds-refined[data-theme=liquidglass] #composer:focus-within{border-color:#dac2ff;box-shadow:inset 0 1px #ffffff35,0 0 0 3px #be96ec12}
+.ds-refined[data-theme=liquidglass] :is(button.primary,.primary-button){background:linear-gradient(155deg,#9b75dd,#6a48ad);border:1px solid #cfb3f766;box-shadow:inset 0 1px #ffffff55,0 4px 12px #0002;color:#fff}
+.ds-refined[data-theme=liquidglass] :is(input,textarea,select){background-color:#17131f99;border-color:#ffffff24;color:var(--text)}
+.ds-refined[data-theme=liquidglass] :is(.file-attachment,.welcome-card,.setting-section,.theme-card,.cc-card,.mc-card,.hub-panel){background:linear-gradient(145deg,#ffffff05,#ffffff01),#292332;border:1px solid #ffffff1d;box-shadow:inset 0 1px #ffffff0f}
+.ds-refined[data-theme=liquidglass] .message:hover{background:#ffffff05}
+.ds-refined[data-theme=liquidglass] dialog:not(.ai40-dialog){background:#2b2435;border-color:#d1b4ef44;box-shadow:inset 0 1px #ffffff30,0 24px 80px #0008}
+.ds-refined[data-theme=liquidglass] dialog::backdrop{background:#110d1ac7;backdrop-filter:none}
+.ds-refined[data-theme=liquidglass] .v58-account-dock{background:linear-gradient(110deg,#d2ac8612,#b59edb13);border-top:1px solid #ffffff15}
+@supports(backdrop-filter:blur(1px)){
+ body.ds-refined[data-theme=liquidglass]:not([data-glass-quality=opaque]) :is(#sidebar,#members){background:#262130c9;backdrop-filter:blur(14px) saturate(120%)}
+ body.ds-refined[data-theme=liquidglass][data-glass-quality=light] :is(#sidebar,#members){background:#262130eb;backdrop-filter:none}
+}
+body.ds-refined[data-theme=liquidglass][data-glass-quality=opaque] :is(#sidebar,.rail,#members,.v58-titlebar,#composer){background:#292332;backdrop-filter:none}
+body[data-glass-quality=opaque] .ds-depth-scene{display:none}
+@media(prefers-reduced-motion:no-preference){
+ body.ds-refined:not(.reduce-motion):not([data-glass-motion=off]) dialog[open]{animation:ds-glass-arrive .22s var(--ds-ease)}
+ body.ds-refined:not(.reduce-motion):not([data-glass-motion=off]) .rail button:hover .icon{transform:translateY(-1px);transition:transform .16s}
+ body[data-theme=liquidglass][data-glass-motion=full]:not(.reduce-motion):not(.ds-page-hidden) .ds-depth-scene i{animation:ds-depth-drift 24s ease-in-out infinite alternate}
+ body[data-theme=liquidglass][data-glass-motion=full]:not(.reduce-motion):not(.ds-page-hidden) .ds-depth-scene i:nth-child(2){animation-delay:-10s}
+ @keyframes ds-glass-arrive{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:none}}
+ @keyframes ds-depth-drift{from{translate:0 0}to{translate:0 20px}}
+}
+@media(max-width:760px){body.docspace-v58.ds-refined{--v58-side:min(84vw,300px)}.ds-refined #composer{border-radius:16px}.ds-refined .ds-material-row{flex-wrap:wrap}.ds-depth-scene i{width:80vw}.ds-depth-scene i:nth-child(3){display:none}.ds-refined .v58-account-actions button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.ds-refined *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ds-refined.reduce-motion *,.ds-refined[data-glass-motion=off] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(forced-colors:active){.ds-depth-scene{display:none!important}.ds-refined :is(button,input,textarea,select){border:1px solid ButtonText}}

@@ -1,0 +1,10 @@
+body.ds-refined .topbar-tools>[hidden],body.ds-refined .v58-app-links>[data-management-open][hidden]{display:none!important}
+.v2-room-title{display:inline-block;max-width:100%;vertical-align:bottom}.v2-room-title>p{margin:0!important;display:inline-flex!important;flex-wrap:nowrap!important}
+body.ds-refined .rail [data-management-rail]{color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+body.ds-refined .rail [data-management-rail] svg{width:24px;height:24px}
+body.ds-refined :is(.cc-tabs,.cc-side) button{transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease}
+body.ds-refined :is(.cc-tabs,.cc-side) button:hover{background:var(--hover)}
+body.ds-refined .clash-management-grid button{border-radius:14px;padding:18px;border:1px solid var(--border);transition:background-color 180ms ease,border-color 180ms ease}
+body.ds-refined .clash-management-grid button:hover{border-color:var(--accent);background:var(--hover)}
+body.ds-refined .clash-management-grid strong{font-size:15px}body.ds-refined .clash-management-grid small{line-height:1.5}
+@media(prefers-reduced-motion:no-preference){body:not(.reduce-motion):not([data-glass-motion=off]) #composer.v2-composing #message-input{transition:text-shadow 180ms ease;text-shadow:0 0 12px color-mix(in srgb,var(--accent) 30%,transparent)}}

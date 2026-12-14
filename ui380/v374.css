@@ -1,0 +1,210 @@
+/* DocSpace 3.7.4 — Halloween & UI polish. No new browser dependencies. */
+:root{--ds374-radius:16px;--ds374-ease:cubic-bezier(.2,.8,.2,1)}
+body{--ds374-gold:#ffc88e;--ds374-orange:#e88a50;--ds374-purple:#ab88df}
+body.ds-halloween,body[data-theme="halloween"]{--ds374-orange:#f1a45f;--ds374-gold:#fbd2a0;--ds374-purple:#c79ae9}
+body.ds-halloween #app,body[data-theme="halloween"] #app{background:radial-gradient(ellipse at 75% -20%,rgba(174,71,132,.065),transparent 46%),var(--bg)}
+body.ds-halloween .sidebar,body[data-theme="halloween"] .sidebar{background-image:radial-gradient(ellipse at 5% 8%,rgba(228,122,53,.052),transparent 60%)}
+body.ds-halloween .rail,body[data-theme="halloween"] .rail{background-image:linear-gradient(180deg,rgba(248,153,67,.06),transparent 48%)}
+body.ds-halloween .topbar,body[data-theme="halloween"] .topbar{box-shadow:inset 0 -1px rgba(229,140,74,.14)}
+body.ds-halloween .rail-logo,body[data-theme="halloween"] .rail-logo{filter:drop-shadow(0 0 11px rgba(255,138,59,.3))}
+body.ds-halloween .ds-discover-nav.active,body[data-theme="halloween"] .ds-discover-nav.active{border-left:2px solid var(--ds374-orange)}
+body.ds-halloween .ds-discover-symbol,body[data-theme="halloween"] .ds-discover-symbol{color:var(--ds374-orange)}
+/* Existing floating collectibles are opt-in. They never sit on top of the chat unless user launches the hunt. */
+.ds-loot-layer{display:none!important}
+body.ds-hunt-mode.ds-hunt-active .ds-loot-layer{display:block!important}
+body.ds-hunt-mode .ds-loot{font-size:20px;width:37px;height:37px;background:linear-gradient(150deg,#292037,#171821);border:1px solid rgba(250,169,99,.7);box-shadow:0 6px 22px #000b,0 0 14px rgba(239,117,59,.17)}
+#ds374-hunt-dock{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:30;background:#35243c;color:#ffe1be;border:1px solid #b77b4f;border-radius:999px;box-shadow:0 6px 25px #000a;padding:11px 16px;font-weight:700;white-space:nowrap}
+/* Discover redesign */
+.ds-discover-shell{width:100%;max-width:1140px;margin-inline:auto;display:block;padding:0 4px 32px}
+.ds374-hub-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#adadbf;margin-bottom:6px;font-size:10px;font-weight:800;letter-spacing:.16em}
+.ds374-hub-top span:first-child{color:var(--ds374-orange)}
+.ds374-hero{position:relative;isolation:isolate;overflow:hidden;padding:32px clamp(15px,3vw,32px)!important;min-height:180px;margin:0 0 18px;border:1px solid rgba(228,153,102,.25);border-radius:20px;background:radial-gradient(ellipse at 82% 33%,rgba(246,134,62,.16),transparent 40%),radial-gradient(ellipse at 68% 95%,rgba(142,89,186,.14),transparent 42%),linear-gradient(125deg,#1b1d29,#151720);box-shadow:0 12px 35px #00000014}
+.ds374-hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background:repeating-linear-gradient(120deg,transparent 0 38px,rgba(255,255,255,.011) 39px 40px);pointer-events:none}
+.ds374-hero .eyebrow{color:#efaa76;font-size:10px;font-weight:800;letter-spacing:.2em}
+.ds374-hero h2{max-width:630px;font-size:clamp(25px,3vw,35px);line-height:1.2;letter-spacing:-.045em;margin:14px 0 12px}
+.ds374-hero p{max-width:550px;color:#aeb0c1;line-height:1.65;font-size:13px}
+.ds374-hero-glow{position:absolute;right:9%;top:18%;font-size:76px;letter-spacing:11px;line-height:1;color:#f2aa703d;pointer-events:none;filter:drop-shadow(0 0 22px #faac6a3a)}
+.ds374-hero-glow span{font-size:43px;color:#b988e72b}
+.ds-discover-grid{gap:12px}
+.ds-discover-card{position:relative;overflow:hidden;isolation:isolate;min-height:132px;border:1px solid #383848;padding:19px;border-radius:16px;box-shadow:0 4px 16px #0001;transition:transform .22s var(--ds374-ease),border-color .22s,box-shadow .22s}
+.ds-discover-card:hover,.ds-discover-card:focus-visible{transform:translateY(-3px);box-shadow:0 11px 25px #0003}
+.ds-discover-card:after{content:"";position:absolute;inset:auto -25px -55px auto;width:145px;height:145px;border-radius:50%;z-index:-1;background:rgba(167,123,240,.055);filter:blur(9px)}
+.ds-discover-card.ds-card-youtube:after{background:rgba(248,119,126,.06)}
+.ds-hub-card-mark{border-radius:13px}
+.ds-discover-card strong{font-size:18px;line-height:1.25}
+.ds374-hub-quick{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ds374-hub-quick button{display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 8px;padding:13px 15px;min-width:0;min-height:75px;border:1px solid #333947;border-radius:13px;color:var(--text);background:var(--panel);transition:background .15s,border .15s}
+.ds374-hub-quick button:hover{border-color:#777199;background:color-mix(in srgb,var(--panel) 80%,#7e6bdb)}
+.ds374-hub-quick button span{grid-row:span 2;font-size:23px}
+.ds374-hub-quick button strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ds374-hub-quick button small{color:var(--muted);font-size:11px}
+.ds-discover-section{border-radius:16px;background:color-mix(in srgb,var(--panel) 92%,#4c436c);padding:19px;border:1px solid var(--border);margin-top:15px}
+.ds-discover-section-head h3{font-weight:800;letter-spacing:-.012em}
+.ds-discover-level{min-height:70px}
+.ds374-profile-ready{animation:ds374-enter .35s var(--ds374-ease)}
+.ds-discover-shortcuts button{min-height:67px;border-radius:10px}
+.ds-discover-shortcuts button:hover{background:color-mix(in srgb,var(--hover) 85%,#8a79d1)}
+/* Event panel */
+.ds374-event-panel{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;border:1px solid rgba(237,150,83,.38);padding:clamp(15px,2.4vw,24px);margin-top:16px;background:radial-gradient(ellipse at 100% 0,rgba(238,113,67,.11),transparent 40%),radial-gradient(ellipse at 0% 100%,rgba(134,89,192,.15),transparent 45%),#1e1924;color:#fff3e6;box-shadow:0 8px 30px #0002}
+.ds374-event-panel:before{content:"✧";position:absolute;z-index:-1;right:45px;top:10px;font-size:110px;color:#fb9c4530;line-height:1;pointer-events:none}
+.ds374-event-top{display:flex;align-items:center;justify-content:space-between;color:#ffc98f;gap:12px}
+.ds374-eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em}
+.ds374-season-orb{font-size:26px;color:#eb9d60}
+.ds374-event-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ds374-event-heading h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.04em;margin:3px 0 8px}
+.ds374-event-heading p{margin:0;max-width:600px;color:#d1bcc5;font-size:12px;line-height:1.6}
+.ds374-bonbon{display:grid;gap:3px;place-items:center;padding:11px 17px;min-width:92px;background:rgba(0,0,0,.2);border-radius:15px;border:1px solid rgba(232,167,91,.12)}
+.ds374-bonbon strong{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.ds374-bonbon small{color:#c8afb2;font-size:10px}
+.ds374-progress{height:8px;margin:20px 0 13px;border-radius:99px;overflow:hidden;background:rgba(255,215,183,.12)}
+.ds374-progress i{height:100%;display:block;background:linear-gradient(90deg,#e7874d,#efbb70,#ac70d0);border-radius:99px;transition:width .35s}
+.ds374-event-collection{display:flex;gap:9px;flex-wrap:wrap}
+.ds374-event-collection span{display:grid;place-items:center;font-size:23px;width:47px;height:44px;color:#987f91;background:rgba(0,0,0,.2);border:1px dashed rgba(223,166,118,.18);border-radius:11px;font-weight:800}
+.ds374-event-collection span.got{color:#fff;background:rgba(239,159,92,.13);border:1px solid rgba(250,172,102,.48);box-shadow:inset 0 0 18px #f9a25c18}
+.ds374-event-info{margin:17px 0 16px;display:flex;flex-wrap:wrap;gap:9px}
+.ds374-event-info>span{color:#dec9cd;border-radius:8px;padding:7px 11px;background:rgba(0,0,0,.18);font-size:11px}
+.ds374-event-info strong{color:#fff1e4}
+.ds374-event-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ds374-event-actions button{border:1px solid rgba(235,152,100,.35);border-radius:9px;padding:11px 16px;min-height:40px;background:#342837;color:#f6dcc7;font-size:12px;font-weight:800}
+.ds374-event-actions button.primary{border-color:#ef995f;background:#e78a52;color:#221923}
+.ds374-event-actions button:hover{filter:brightness(1.12)}
+.ds374-event-dialog{padding:0;border:1px solid #8d5c60;border-radius:19px;color:#fff2e9;background:#1b1722;width:min(680px,94vw);max-height:min(88dvh,780px);box-shadow:0 20px 95px #000a}
+.ds374-event-dialog::backdrop{background:#070610cf;backdrop-filter:blur(5px)}
+.ds374-dialog-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:#211b28;border-bottom:1px solid #594151;padding:11px 20px;font-size:12px;color:#e4bfa7}
+.ds374-dialog-top button{font-size:26px;padding:3px 9px;color:#eee;background:transparent;border:0}
+.ds374-event-modal-contents{padding:20px 23px 26px;overflow-wrap:anywhere}
+.ds374-event-modal-hero{padding:13px 0 18px;border-bottom:1px solid #4a3846;margin-bottom:18px}
+.ds374-event-modal-hero span{color:#e6a674;font-size:10px;font-weight:800;letter-spacing:.14em}
+.ds374-event-modal-hero h2{margin:8px 0;font-size:clamp(22px,4vw,30px);letter-spacing:-.04em}
+.ds374-event-modal-hero p{font-size:12px;line-height:1.65;color:#baadb8}
+.ds374-event-modal-contents h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;margin:21px 0 13px}
+.ds374-event-modal-contents h3 small{font-weight:400;font-size:11px;color:#bdafb8}
+.ds374-challenge-list{display:grid;gap:8px}
+.ds374-challenge{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid #423447;border-radius:12px;background:#24202d}
+.ds374-challenge-icon{width:37px;height:37px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:#383041}
+.ds374-challenge>span:nth-child(2){display:grid;gap:5px;flex:1}
+.ds374-challenge strong{font-size:12px}.ds374-challenge small{color:#b6a9b4;font-size:11px;line-height:1.5}
+.ds374-challenge b{font-size:19px;color:#a89cac}.ds374-challenge.complete b{color:#82dbaa}
+.ds374-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ds374-badges>span{display:grid;justify-items:center;gap:5px;padding:13px;border:1px solid #443547;border-radius:11px;color:#c1b2c2;opacity:.6;font-size:12px;text-align:center}
+.ds374-badges>span strong{font-size:26px}.ds374-badges>span small{color:#ac9dab;font-size:10px}
+.ds374-badges>span.unlocked{border-color:#a27961;background:#443027;opacity:1;color:#ffdfbe}
+.ds374-privacy{font-size:11px;line-height:1.6;color:#ae9fae;margin-top:20px}
+/* More coherent surfaces across the existing modules */
+#dsArcadeProgression,.ds-lobby-browser,.cc-card,.cc-stats>*,.friend-row,.v37-drive-item{border-radius:var(--ds374-radius)!important;box-shadow:0 4px 15px #0000000b}
+.page-cards .feature-card[data-game-open]{border-radius:15px!important;transition:transform .2s var(--ds374-ease),border-color .2s}
+.page-cards .feature-card[data-game-open]:hover{transform:translateY(-3px)}
+#conversation .message{border-radius:10px;transition:background-color .12s}
+#conversation .message:hover{background:color-mix(in srgb,var(--panel) 72%,transparent)}
+#conversation .message-actions{z-index:5}
+.friend-row{margin-block:5px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--border) 62%,transparent);background:color-mix(in srgb,var(--panel) 80%,transparent)}
+.v37-drive-item:hover{border-color:#7d7097}
+#control-center-dialog .cc-head{background:linear-gradient(115deg,#1a1b2e,#171920 72%)}
+#control-center-dialog .cc-toolbar h3{letter-spacing:-.03em}
+#control-center-dialog .cc-tab-group{border-radius:11px}
+#control-center-dialog .cc-card{overflow-wrap:anywhere}
+body.ds374-season #toast:not([hidden]){border-color:#d99364}
+body:not(.ds374-less-motion) .ds374-event-panel{animation:ds374-enter .4s var(--ds374-ease)}
+@keyframes ds374-enter{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+/* Mobile reflow: avoid surprise buttons obscuring chat and composer, no horizontal scrolling. */
+@media(max-width:850px){.ds374-hub-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.ds374-hero-glow{font-size:48px;right:3%;top:8%}.ds374-hero{min-height:150px}}
+@media(max-width:620px){
+  .ds-discover-shell{padding:0 0 24px}
+  .ds374-hub-top{font-size:9px;padding:0 3px}
+  .ds374-hero{min-height:155px;padding:20px 17px!important;border-radius:15px}
+  .ds374-hero h2{font-size:24px;max-width:275px}
+  .ds374-hero p{font-size:12px;max-width:270px}
+  .ds374-hero-glow{right:-9px;top:3px;font-size:36px;opacity:.6}
+  .ds-discover-grid{grid-template-columns:1fr!important;gap:10px}
+  .ds-discover-card{min-height:103px;gap:12px;padding:14px}
+  .ds374-hub-quick{grid-template-columns:1fr 1fr;gap:8px}
+  .ds374-hub-quick button{padding:11px 9px;min-height:78px;grid-template-columns:28px 1fr;gap:3px 7px}
+  .ds374-hub-quick button span{font-size:20px}
+  .ds374-hub-quick button strong{font-size:11px;white-space:normal;line-height:1.3}
+  .ds374-hub-quick button small{font-size:10px;line-height:1.3}
+  .ds-discover-section{padding:14px}
+  .ds374-event-panel{padding:16px;border-radius:15px}
+  .ds374-event-heading{align-items:flex-start;gap:10px}
+  .ds374-event-heading h3{font-size:21px}
+  .ds374-bonbon{min-width:68px;padding:10px 9px}
+  .ds374-bonbon strong{font-size:23px}
+  .ds374-event-collection{gap:6px}
+  .ds374-event-collection span{width:38px;height:38px;font-size:19px}
+  .ds374-event-info{gap:6px}
+  .ds374-event-info>span{font-size:10px;padding:7px}
+  .ds374-event-actions button{flex:1;min-width:128px;padding:11px 8px}
+  .ds374-event-modal-contents{padding:15px 16px 20px}
+  .ds374-badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .message{padding-inline:4px;gap:9px!important}
+  .message .avatar{flex-shrink:0}
+  .message .message-body,.message .message-content{min-width:0;overflow-wrap:anywhere}
+  #conversation{min-height:0;overscroll-behavior:contain}
+  #message-list{padding-bottom:20px}
+  #message-input{max-height:120px;min-height:32px;resize:none}
+  .mobile-nav{padding-bottom:max(9px,env(safe-area-inset-bottom));align-items:center;gap:4px;box-shadow:0 -8px 25px #0002}
+  .mobile-nav button{min-height:44px;border-radius:11px}
+  .sidebar.open{width:min(326px,92vw);max-width:92vw}
+  .sidebar.open .sidebar-scroll{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  #control-center-dialog .cc-shell{max-height:100dvh}
+  #control-center-dialog .cc-head{padding:14px}
+  #ds374-hunt-dock{bottom:76px;font-size:11px;left:50%}
+  body.ds-hunt-mode .ds-loot{width:32px;height:32px;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.ds374-event-panel,.ds374-profile-ready,.ds-discover-card,.page-cards .feature-card[data-game-open],.ds374-progress i{animation:none!important;transition:none!important}}
+body.ds374-less-motion .ds374-event-panel,body.ds374-less-motion .ds-discover-card,body.ds374-less-motion .ds374-profile-ready{animation:none!important;transition:none!important}
+
+/* Arcade 3.7.4: small viewport and narrow-column gameplay fixes. */
+.ds-arcade-shell,.ds-arcade-stage,.ds-game-layout,.ds-game-main{min-width:0;max-width:100%}
+.ds-tetris-main{overflow:visible!important}
+.ds-tetris-wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;max-width:100%;min-width:0;gap:12px}
+.ds-tetris-playfield{flex:1 1 400px;min-width:0;max-width:100%;display:flex;justify-content:center;align-items:flex-start;gap:10px}
+.ds-tetris-canvas-shell{flex:0 1 auto;min-width:0;max-width:100%;overflow:visible}
+#dsTetrisCanvas.ds-tetris-board{display:block;width:100%!important;height:auto!important;min-width:0;max-width:100%!important;max-height:none!important;object-fit:contain;image-rendering:pixelated;box-sizing:border-box}
+.ds-tetris-preview-rail{flex:0 0 116px;max-width:100%;min-width:0}
+.ds-tetris-peers{flex:1 1 180px;min-width:0;max-width:100%;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));max-height:70dvh}
+.ds-tetris-peers canvas{max-width:100%;height:auto;aspect-ratio:var(--peer-ratio, 1/2)}
+.ds-game-topbar{min-width:0;max-width:100%;flex-wrap:wrap}
+.ds-game-topbar .ds-game-input{min-width:0}
+.ds-game-side,.ds-game-main{overflow-wrap:anywhere}
+.ds-blast-board-shell{width:min(100%,64dvh,560px);min-width:0}
+.ds-blast-pieces{max-width:100%;min-width:0}
+.ds-blast-mini{max-width:100%;transform-origin:center}
+.ds-rhythm-screen,.ds-pong-main,.ds-hockey-main{min-width:0;max-width:100%}
+#dsPongCanvas,#dsHockeyCanvas,#dsRhythmCanvas{display:block;max-width:100%!important;height:auto!important}
+@media(max-width:900px){.ds-game-layout,.ds-tetris-layout,.ds-blast-layout,.ds-rhythm-layout{grid-template-columns:minmax(0,1fr)!important}.ds-tetris-wrap{flex-direction:column;align-items:center}.ds-tetris-playfield{flex:0 1 auto;width:100%}.ds-tetris-peers{width:100%;flex:none;max-height:none}}
+@media(max-width:650px){
+ .ds-arcade-shell{padding-inline:clamp(4px,2vw,10px);overflow-x:clip}
+ .ds-game-main,.ds-game-side{padding:8px!important}
+ .ds-tetris-playfield{display:flex!important;flex-direction:column;align-items:center;gap:9px;width:100%;max-width:100%}
+ .ds-tetris-preview-rail{width:min(100%,440px);max-width:100%;flex:none;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);position:static}
+ .ds-tetris-preview-box{min-width:0}
+ .ds-tetris-preview-box.next .ds-ts-next{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .ds-tetris-preview-box .ds-ts-next>div{min-width:0;padding:3px 1px}
+ .ds-tetris-preview-box .ds-tetris-mini{transform:scale(.82);transform-origin:center}
+ .ds-tetris-canvas-shell{align-self:center}
+ .ds-tetris-peers{display:none}
+ .ds-game-statrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .game-touch-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:5px}
+ .game-touch-controls button{min-height:44px;min-width:0;padding:6px 3px;touch-action:manipulation}
+ .ds-blast-pieces{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .ds-blast-piece{min-width:0}
+ .ds-blast-mini{grid-template-columns:repeat(var(--cols),min(3vw,16px));grid-auto-rows:min(3vw,16px)}
+ .ds-blast-mini span{width:min(3vw,16px);height:min(3vw,16px)}
+}
+/* October Arcade-only cosmetics: keep original game surfaces and contrast. */
+.ds374-arcade-halloween{position:relative;padding:18px;margin:0 0 15px;border:1px solid rgba(238,151,98,.4);border-radius:14px;color:#f5e2dc;background:radial-gradient(ellipse at top right,#6a365530,transparent 52%),linear-gradient(120deg,#221b28,#151821);overflow:hidden}
+.ds374-arcade-halloween-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ds374-arcade-halloween-head small{font-size:10px;letter-spacing:.13em;font-weight:800;color:#ffc68d}
+.ds374-arcade-halloween h3{font-size:19px;margin:7px 0;letter-spacing:-.02em}
+.ds374-arcade-halloween h3 span{font-size:12px;font-weight:700;color:#f4b987;margin-left:8px}
+.ds374-arcade-halloween p{color:#c8bac9;font-size:12px;line-height:1.55;margin:0 0 12px}
+.ds374-arcade-event-emblem{font-size:34px;filter:drop-shadow(0 3px 8px #0006)}
+.ds374-arcade-quests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ds374-arcade-quests>div{display:grid;grid-template-columns:auto 1fr auto;column-gap:6px;align-items:center;min-width:0;gap:6px;border:1px solid #594355;border-radius:9px;background:#241f2b;padding:9px}
+.ds374-arcade-quests>div>span{font-size:21px}.ds374-arcade-quests strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds374-arcade-quests small{font-size:10px;color:#dcb99e}
+.ds374-arcade-quests i{grid-column:1/-1;display:block;height:5px;border-radius:5px;background:#493643;overflow:hidden}
+.ds374-arcade-quests i b{display:block;height:100%;background:linear-gradient(90deg,#e98945,#be87d9);border-radius:5px;transition:width .2s}
+.ds374-arcade-quests .done{border-color:#a97760}
+.ds374-arcade-halloween footer{margin-top:11px;font-size:11px;color:#dabfb0}
+@media(max-width:700px){.ds374-arcade-quests{grid-template-columns:1fr}.ds374-arcade-halloween{padding:13px}.ds374-arcade-quests>div{grid-template-columns:26px minmax(0,1fr) 46px}}
+@media(prefers-reduced-motion:reduce){.ds374-arcade-quests i b{transition:none}}

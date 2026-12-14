@@ -1,0 +1,101 @@
+/* Tetris 3.7.12 — follows the site's theme; square, classic playfield. */
+#dsStageTetris{container-type:inline-size;color:var(--text)}
+#dsStageTetris .ds-game-topbar{gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px}
+#dsStageTetris .ds-game-topbar h2{font-size:20px;letter-spacing:-.025em}
+#dsStageTetris .ds-game-topbar h2 small{color:var(--muted);letter-spacing:.12em}
+#dsStageTetris :is(.ds-game-btn,.ds-game-input,.ts-touch button){border-radius:4px}
+#dsStageTetris .ts-arena{grid-template-columns:110px minmax(180px,360px) 84px 190px;gap:12px;max-width:910px;margin:12px auto 0;color:var(--text)}
+#dsStageTetris :is(.ts-panel,.ts-score-panel){min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:12px;box-shadow:none;overflow-wrap:anywhere}
+#dsStageTetris :is(.ts-panel>small,.ts-eyebrow,.ts-score small,.ts-stats small,.ts-bonus small,.ts-online summary){color:var(--muted);letter-spacing:.035em}
+#dsStageTetris .ts-panel>small{font-size:9px;line-height:1.5}
+#dsStageTetris .ts-left{padding-top:26px;gap:12px}
+#dsStageTetris .ts-right{padding-top:26px}
+#dsStageTetris .ts-right .ts-panel{padding:10px 6px}
+#dsStageTetris .ts-instructions p{color:var(--muted);font-size:11px;font-weight:400;line-height:1.9;margin:10px 0 14px}
+#dsStageTetris .ts-instructions button{width:100%;min-width:0;font-size:11px;padding:8px 3px;white-space:normal}
+#dsStageTetris .ts-field{min-width:0;display:flex;flex-direction:column;align-items:center}
+#dsStageTetris .ts-left{grid-column:1;grid-row:1}
+#dsStageTetris .ts-field{grid-column:2;grid-row:1}
+#dsStageTetris .ts-right{grid-column:3;grid-row:1}
+#dsStageTetris .ts-spawn-label{height:26px;display:flex;align-items:start;gap:6px;font-size:10px;color:var(--muted);white-space:nowrap}
+#dsStageTetris .ts-spawn-label i{width:10px;height:10px;margin-top:1px;background:#1c2736;border:1px solid #91acc8;border-radius:1px}
+#dsStageTetris .ts-board-wrap{background:#0e1117;border:2px solid #687b8d;border-radius:2px;box-shadow:0 3px 12px #0003;align-self:center}
+#dsStageTetris #dsTetrisCanvas{width:100%;height:auto;max-width:100%;object-fit:contain;image-rendering:auto}
+#dsStageTetris .ts-overlay{border-radius:4px;background:#161b24ed;border:1px solid #75879c;color:#f1f5ff;font-size:clamp(13px,1.5vw,20px);padding:14px 5px}
+#dsStageTetris .ts-field-caption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;max-width:320px;margin-top:9px;font-size:10px;line-height:1.5;color:var(--muted)}
+#dsStageTetris .ts-meter{height:3px;background:#26313b}
+#dsStageTetris .ts-meter i{box-shadow:none;background:#a5bfde}
+#dsStageTetris .ts-piece-preview{gap:1px;width:56px;margin:12px auto}
+#dsStageTetris .ts-piece-preview i{border-radius:0}
+#dsStageTetris .ts-piece-preview .on{box-shadow:inset 2px 2px #ffffff45,inset -2px -2px #0004}
+#dsStageTetris #dsTsNextQueue .ts-piece-preview{width:48px;margin:12px auto}
+#dsStageTetris .ts-score-panel{position:static;display:block;grid-column:4;grid-row:1;margin-top:26px}
+#dsStageTetris .ts-score{margin:22px 0}
+#dsStageTetris .ts-score strong{font-size:32px}
+#dsStageTetris .ts-stats{grid-template-columns:1fr 1fr;gap:18px 10px}
+#dsStageTetris .ts-stats strong{font-size:19px}
+#dsStageTetris .ts-score-panel .ds-game-status{background:var(--bg);color:var(--muted);border:1px solid var(--border);border-radius:3px;padding:10px;line-height:1.6}
+#dsStageTetris :is(.ts-online,.ts-bonus){border-color:var(--border);margin-top:14px}
+#dsStageTetris .ts-bonus>span{color:var(--text)}
+#dsStageTetris .ts-touch{grid-column:1/-1;grid-row:2;display:flex!important;margin:0;max-width:none;gap:6px}
+#dsStageTetris .ts-touch button{background:var(--panel);border:1px solid var(--border);color:var(--text);min-height:42px;min-width:42px;touch-action:none}
+#dsStageTetris .ts-touch button:active{background:var(--button);transform:translateY(1px)}
+#dsStageTetris :is(.ds-game-btn,.ts-touch button):focus-visible{outline:2px solid #8ba8cf;outline-offset:3px}
+#dsStageTetris .ts-rival{background:var(--panel);border-color:var(--border);border-radius:4px}
+#dsStageTetris .ts-rival header strong{color:var(--text)}
+#dsStageTetris .ts-rival small{color:var(--muted)}
+#dsStageTetris .ts-rival canvas{display:block;width:100%;height:auto}
+@container(max-width:750px){
+ #dsStageTetris .ts-arena{grid-template-columns:90px minmax(180px,360px) 74px;gap:10px;max-width:560px}
+ #dsStageTetris .ts-score-panel{grid-column:1/-1;grid-row:3;margin-top:0;display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:16px}
+ #dsStageTetris .ts-score-panel>.ts-eyebrow,#dsStageTetris .ts-score-panel .ds-game-status{grid-column:1/-1}
+ #dsStageTetris .ts-score{margin:8px 0}
+ #dsStageTetris .ts-stats{grid-template-columns:repeat(3,1fr);gap:12px}
+ #dsStageTetris .ts-touch{grid-row:2}
+}
+@container(max-width:470px){
+ #dsStageTetris .ds-game-topbar{gap:8px;flex-wrap:wrap}
+ #dsStageTetris .ds-game-topbar h2{font-size:17px}
+ #dsStageTetris .ds-game-topbar .grow{display:none}
+ #dsStageTetris .ds-game-topbar .ds-game-input{max-width:145px}
+ #dsStageTetris .ts-arena{grid-template-columns:48px minmax(120px,1fr) 48px;gap:7px;margin-top:12px}
+ #dsStageTetris .ts-panel{padding:8px 3px}
+ #dsStageTetris .ts-panel>small{font-size:7px;letter-spacing:0}
+ #dsStageTetris .ts-left,#dsStageTetris .ts-right{padding-top:23px}
+ #dsStageTetris .ts-spawn-label{height:23px;font-size:9px;gap:4px}
+ #dsStageTetris .ts-instructions{display:none}
+ #dsStageTetris .ts-piece-preview,#dsStageTetris #dsTsNextQueue .ts-piece-preview{width:34px;margin:9px auto}
+ #dsStageTetris .ts-field-caption{font-size:9px;justify-content:center;gap:2px 8px}
+ #dsStageTetris .ts-touch{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%}
+ #dsStageTetris .ts-touch button{min-width:0;min-height:44px;padding:8px 4px;font-size:11px}
+ #dsStageTetris .ts-score-panel{padding:12px}
+ #dsStageTetris .ts-stats strong{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){#dsStageTetris *,#dsStageTetris *::before,#dsStageTetris *::after{animation:none!important;transition:none!important}}
+/* 3.7.13: short laptop screens keep readable cells instead of shrinking the board. */
+#dsStageTetris .ds-game-topbar{flex-wrap:wrap;padding-bottom:8px}
+#dsStageTetris .ds-game-topbar :is(button,select){font-size:12px;padding:8px 10px}
+#dsStageTetris .ds-game-topbar h2{margin:0}
+#dsStageTetris .ds-game-topbar h2 small{display:none}
+#dsStageTetris #dsTetrisExpand{white-space:nowrap}
+#dsStageTetris.ts-expanded{position:fixed;inset:0;z-index:1000;width:100%;height:100dvh;max-height:100dvh;overflow:auto;background:var(--bg);padding:10px 14px;box-sizing:border-box;margin:0}
+#dsStageTetris.ts-expanded .ds-game-topbar{position:sticky;top:-10px;z-index:5;background:var(--bg);padding-top:4px}
+#dsStageTetris.ts-expanded .ts-arena{margin-top:8px}
+@media(max-height:700px){
+ #dsStageTetris .ts-instructions{display:none}
+ #dsStageTetris .ts-arena{margin-top:8px}
+ #dsStageTetris .ts-spawn-label{height:20px}
+ #dsStageTetris .ts-left,#dsStageTetris .ts-right,#dsStageTetris .ts-score-panel{margin-top:0;padding-top:20px}
+ #dsStageTetris .ts-score-panel{padding:12px;margin-top:20px}
+}
+@container(max-width:470px){
+ #dsStageTetris .ds-game-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ #dsStageTetris .ds-game-topbar h2{grid-column:1/-1;grid-row:1}
+ #dsStageTetris .ds-game-topbar [data-back]{grid-column:1;grid-row:2;justify-self:start}
+ #dsStageTetris #dsTetrisExpand{grid-column:2;grid-row:2}
+ #dsStageTetris #dsTetrisMode{grid-column:1;grid-row:3;width:100%;max-width:none}
+ #dsStageTetris #dsTetrisSolo{grid-column:2;grid-row:3}
+ #dsStageTetris.ts-expanded .ds-game-topbar h2{display:none}
+ #dsStageTetris.ts-expanded .ds-game-topbar [data-back],#dsStageTetris.ts-expanded #dsTetrisExpand{grid-row:1}
+ #dsStageTetris.ts-expanded #dsTetrisMode,#dsStageTetris.ts-expanded #dsTetrisSolo{grid-row:2}
+}

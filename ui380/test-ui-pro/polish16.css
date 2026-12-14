@@ -1,0 +1,46 @@
+/* Unified compose region; every existing preview remains attached to its original state. */
+body.ds-v2 .v2-compose-zone{flex:0 0 auto;min-width:0;margin:6px 12px 10px;border:1px solid var(--border);border-radius:17px;background:var(--panel);overflow:visible}
+body.ds-v2 .v2-compose-zone:focus-within{border-color:var(--accent)}
+body.ds-v2 .v2-compose-zone #composer{margin:0!important;border:0!important;border-radius:16px!important;display:flex;align-items:flex-end;gap:4px;padding:7px!important;min-height:52px!important}
+body.ds-v2 #composer>#message-input{flex:1;min-width:0;width:0;min-height:36px!important;max-height:min(180px,25dvh);line-height:1.45;padding:8px 6px!important;resize:none;box-sizing:border-box;border:0;background:transparent;box-shadow:none;border-radius:8px}
+body.ds-v2 #composer>.icon-button,body.ds-v2 #composer>.send-button{flex:0 0 36px;width:36px;min-height:36px;height:36px;padding:8px!important;align-self:flex-end;border-radius:10px}
+body.ds-v2 #composer>.icon-button .icon{width:20px;height:20px}
+body.ds-v2 #composer .v2-send-controls{min-height:36px;align-self:flex-end;gap:0;flex-shrink:0}
+body.ds-v2 .v2-compose-zone #reply-preview{margin:0;padding:9px 12px;border:0;border-bottom:1px solid var(--border);border-radius:16px 16px 0 0;background:color-mix(in srgb,var(--accent) 8%,transparent);font-size:12px;line-height:1.4;min-height:36px}
+body.ds-v2 .v2-compose-zone #reply-preview button{width:26px;height:26px;padding:3px;margin-left:auto;border-radius:7px}
+body.ds-v2 .v2-compose-zone :is(#attachment-preview,#v2-media-draft){margin:0!important;padding:8px 12px!important;border:0;border-bottom:1px solid var(--border);border-radius:14px 14px 0 0;max-height:140px;overflow:auto;background:transparent}
+body.ds-v2 .v2-compose-zone #attachment-preview:not([hidden]){order:0}
+body.ds-v2 .v2-compose-zone{display:flex;flex-direction:column}
+body.ds-v2 .v2-compose-zone #reply-preview{order:-3}
+body.ds-v2 .v2-compose-zone #v2-media-draft{order:-2}
+body.ds-v2 .v2-compose-zone #attachment-preview{order:-1}
+body.ds-v2 .v2-compose-zone :is(#reply-preview,#attachment-preview,#v2-media-draft)[hidden]{display:none!important}
+body.ds-v2 .v2-send-feedback{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border-top:1px solid var(--border);font-size:11px;line-height:1.4;color:var(--muted)}
+body.ds-v2 .v2-send-feedback[hidden]{display:none}
+body.ds-v2 .v2-send-feedback[data-state=failed]{color:var(--danger);background:color-mix(in srgb,var(--danger) 6%,transparent);border-radius:0 0 16px 16px}
+body.ds-v2 .v2-send-feedback[data-state=done]{color:var(--green)}
+body.ds-v2 .v2-retry-send{flex-shrink:0;padding:5px 9px;border:1px solid currentColor;border-radius:7px;color:inherit;background:transparent;font-size:12px}
+body.ds-v2 #composer[data-send-state=running]{cursor:progress}
+body.ds-v2 .v2-unified-dialog>header{gap:16px;border-bottom:1px solid var(--border)}
+body.ds-v2 .v2-unified-dialog>header h2{font-size:18px;line-height:1.4;letter-spacing:-.3px}
+body.ds-v2 .v2-unified-dialog>header>button{width:34px;height:34px;min-height:34px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;padding:6px}
+body.ds-v2 :is(.popover,.v59-submenu,[role=menu]){border-radius:12px;border-color:var(--border);box-shadow:0 12px 34px #0005}
+body.ds-v2 #feature-menu{overscroll-behavior:contain;scrollbar-width:thin;transition:opacity 140ms ease,translate 140ms ease,display 140ms allow-discrete;opacity:1;translate:0 0}
+body.ds-v2 #feature-menu[hidden]{opacity:0;translate:0 4px}
+@starting-style{body.ds-v2 #feature-menu:not([hidden]){opacity:0;translate:0 4px}}
+body.ds-v2 .v2-audio-credit{font-size:12px;color:var(--muted);padding:10px;border:1px solid var(--border);border-radius:10px}
+@media(max-width:760px){
+ body.ds-v2 .v2-compose-zone{margin:4px 7px 5px;border-radius:15px}
+ body.ds-v2 .v2-compose-zone #composer{padding:5px!important;gap:2px;min-height:46px!important}
+ body.ds-v2 #composer>.icon-button,body.ds-v2 #composer>.send-button{flex-basis:30px;width:30px;height:36px;padding:5px!important}
+ body.ds-v2 #composer>#message-input{font-size:16px;max-height:min(120px,25dvh);padding-inline:3px!important}
+ body.ds-v2 #composer>.composer-media-button{display:none!important}
+ body.ds-v2 .v2-send-feedback{font-size:10px;padding:6px 9px}
+ body.ds-v2 .v2-unified-dialog>header h2{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){body.ds-v2 #feature-menu{transition:none!important}}
+body.ds-v2:is(.reduce-motion,[data-glass-motion=off]) #feature-menu{transition:none!important}
+
+body.ds-v2 #v2-confirm-dialog{width:min(440px,calc(100vw - 28px));padding:20px;background:var(--panel);color:var(--text);border:1px solid var(--border);max-height:calc(100dvh - 28px);overflow:auto}
+body.ds-v2 .v2-confirm-message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:13px;margin:18px 0}
+body.ds-v2 #v2-confirm-dialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px}

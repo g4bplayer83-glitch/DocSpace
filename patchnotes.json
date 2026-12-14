@@ -1,0 +1,586 @@
+{
+  "currentVersion": "3.5.1",
+  "build": "3.5.1-20260908",
+  "lastUpdate": "08/09/2026",
+  "versions": [
+    {
+      "version": "3.5.1",
+      "title": "Les amis, les médias et le jeu ensemble",
+      "date": "08/09/2026",
+      "changes": [
+        "Invitations à rejoindre Pong, Tetris et Neon Maze. Pong propose désormais un duel en ligne avec scores calculés par le serveur.",
+        "Caméra au choix et partage d’écran dans les salons vocaux, avec arrêt indépendant de chaque capture.",
+        "Notifications d’amitié, mentions avec suggestions et sons du projet réglables.",
+        "Statut d’amitié et avatars actualisés. Barre d’actions des messages et icônes mieux alignées.",
+        "GIFs animés, favoris et recherche. Suggestions YouTube disponibles avec une clé API.",
+        "Statistiques de durée et notes de mise à jour lisibles."
+      ]
+    },
+    {
+      "version": "3.5.0",
+      "title": "L’espace retrouve ses habitudes",
+      "date": "08/09/2026",
+      "changes": [
+        "Interface compacte, thèmes ouverts et membres visibles.",
+        "Menu rapide, recherche, notifications et administration.",
+        "Images collées, émojis, sondages persistants et messages vocaux.",
+        "Menus de messages, lecture des MP et réactions privées.",
+        "Arcade unifiée, contrôles corrigés et Indie Engine sur le web."
+      ]
+    },
+    {
+      "version": "3.4.0-beta",
+      "title": "DocSpace 3.4 — DMs, comptes, Plus et interface fluide",
+      "date": "05/09/2026",
+      "changes": [
+        "💬 Messages privés en trois colonnes avec vrai fil de discussion et fiche profil.",
+        "✨ Refonte visuelle sombre, responsive et plus fluide sur l’ensemble de l’application.",
+        "📧 Connexion par pseudo ou email, email modifiable et changement de mot de passe.",
+        "◇ DocSpace Plus activable avec un code unique, sans achat intégré.",
+        "😀 Emojis personnalisés Plus avec insertion et affichage via :nom:.",
+        "▶ Regarder ensemble avec le lecteur YouTube officiel synchronisé par salle.",
+        "🎮 Arcade améliorée et pause Tetris réparée avec la touche P.",
+        "🔐 Données privées, code serveur et secret administrateur mieux protégés."
+      ]
+    },
+    {
+      "version": "3.3.0-beta R5.1.0",
+      "title": "3.3.0 Bêta R5.1.0 — Arcade, Vocal adaptatif & Fly.io",
+      "date": "04/09/2026",
+      "changes": [
+        "🎮 Nouvelle page Arcade DocSpace avec Tetris Versus, Neon Maze 3D et Pulse Pong.",
+        "🧱 Tetris : solo + duel 1v1 synchronisé avec attaques de lignes et état adversaire.",
+        "🌌 Neon Maze : moteur 3D raycasting local, orbes et positions multijoueur synchronisés.",
+        "⚡ Bonus Pulse Pong : duel néon contre une IA locale.",
+        "🎙️ Vocal remanié : grille média plus lisible, participants compacts, profils audio/caméra/écran adaptatifs.",
+        "🛰️ TURN configurable et diagnostic vocal P2P/SFU/region directement depuis le serveur.",
+        "🚀 Configuration Fly.io fournie pour Paris (cdg), volume persistant, health checks et Machine toujours active.",
+        "🧰 Self-ping Fly supprimé par défaut et nouvel endpoint /api/runtime/fly pour les diagnostics."
+      ]
+    },
+    {
+      "version": "3.3.0-beta R5.0.4",
+      "title": "R5.0.4 — DM Reliability, Text Composer & Voice Controls",
+      "date": "26/08/2026",
+      "changes": [
+        "💬 Clic et ouverture des conversations privées renforcés avec resynchronisation d'historique serveur",
+        "⌨️ La barre d’écriture reste masquée dans la vue vocal et revient correctement dans les salons texte",
+        "🎙️ Choix direct du microphone, de la caméra et de la sortie audio dans les paramètres",
+        "🔊 Push-to-Talk optionnel avec touche configurable, désactivé par défaut",
+        "🛡️ Aucun changement du login/handshake stable et aucun nouvel observer global au démarrage"
+      ]
+    },
+    {
+      "version": "3.3.0-beta R5.0.3",
+      "date": "26/08/2026",
+      "title": "💬 3.3.0 Bêta R5.0.3 — DM Home & Navigation Cleanup",
+      "changes": [
+        "🔊 La vue vocal redevient dédiée au vocal : pas de barre d’écriture tant que la vue appel est ouverte",
+        "💬 Accueil MP propre sans composer : champ pour écrire directement à un pseudo et raccourcis vers les personnes en ligne",
+        "📨 Après sélection d’un MP, l’accueil disparaît et laisse tout l’espace à l’historique et au composer",
+        "👥 Navigation Amis → Messages privés réparée : le bouton Home/DM revient toujours à l’accueil MP",
+        "✕ Fermer Amis renvoie à l’accueil MP et la croix reste près du contenu utile",
+        "🌍 Nouveaux libellés DM disponibles dans les 8 langues existantes",
+        "🧊 Aucun changement au login, handshake Socket.IO ou server.js stable"
+      ]
+    },
+    {
+      "version": "3.3.0-beta R5.0.2",
+      "date": "26/08/2026",
+      "title": "🧩 3.3.0 Bêta R5.0.2 — DM, Amis, Vocal & UI Polish",
+      "changes": [
+        "✉️ DM resynchronisés après chaque envoi/réception avec l’historique serveur comme source de vérité et conservation des IDs de messages",
+        "👥 Page Amis recentrée et limitée en largeur : formulaire, onglets et listes ne débordent plus sur les grands écrans",
+        "🔊 La barre de message reste utilisable pendant un appel vocal pour continuer à écrire dans le salon texte actif",
+        "🔔 Notifications déplacées en bas à droite avec une animation plus discrète et compatible mobile",
+        "🌍 Les 8 langues déjà disponibles traduisent maintenant aussi les nouvelles zones Home, DM, Amis et plusieurs libellés du vocal",
+        "✨ Animations Home/DM/Amis/vocal allégées, avec respect de prefers-reduced-motion",
+        "🧊 Aucun changement au handshake/login stable de R5.0.1 et aucun nouvel observer global avant connexion"
+      ]
+    },
+    {
+      "version": "3.3.0-beta R5",
+      "date": "26/08/2026",
+      "title": "🔄 3.3.0 Bêta R5 — Discord Home, Sync, Overlay & Stable Boot",
+      "changes": [
+        "🧭 Messages privés et Amis deviennent de vraies pages Home façon Discord au lieu de fenêtres posées sur le serveur",
+        "🪟 Nouveau gestionnaire de couches : images, profils, menus et sous-fenêtres s’ouvrent toujours au-dessus de leur panneau parent",
+        "✉️ DMs fiabilisés côté serveur : confirmation expéditeur, réception temps réel, resynchronisation et historique compatible avec les anciennes conversations",
+        "👥 Demandes d’ami rendues insensibles à la casse avec resynchronisation immédiate des deux comptes",
+        "🟢 Présence restaurée avec requête de resynchronisation explicite et notifications join/leave hors du chat",
+        "⌨️ Indicateur “est en train d’écrire” refait façon Discord avec avatar, pseudo et animation, filtré par salon",
+        "🔖 Sauvegarde de messages réparée : le serveur retrouve désormais le vrai message et renvoie la liste autoritative des favoris",
+        "⭐ Récompenses XP réparées : déblocages de thèmes/styles synchronisés depuis le serveur et cartes de récompenses réellement utilisables",
+        "🔊 Vocal renforcé : snapshot de resynchronisation, nettoyage des anciens peers lors des changements de salon et récupération des connexions manquantes",
+        "📜 Historique des patch notes restauré depuis les anciennes versions de DocSpace et présenté comme archive",
+        "🧊 Démarrage stabilisé : aucun MutationObserver R3/R4/R5 ni reconnexion automatique avant validation du login, sans retirer les fonctions Home/DM/XP/vocal."
+      ]
+    },
+    {
+      "version": "3.3.0-beta R4",
+      "date": "26/08/2026",
+      "title": "💬 3.3.0 Bêta R4 — Discord UI Remake",
+      "changes": [
+        "⌨️ Barre d’écriture réparée au niveau structurel et ancrée en permanence en bas du chat",
+        "💬 Messages remaniés façon Discord avec actions compactes au survol",
+        "⇧ Maintenir Shift sur un message révèle les actions avancées sans supprimer le bouton •••",
+        "🧭 Barre gauche simplifiée : Accueil/DM + unique serveur DocSpace + paramètres",
+        "✉️ Messages privés transformés en véritable espace 2 colonnes avec conversations + discussion",
+        "👥 Fenêtre Amis agrandie, recentrée et ajout direct d’un ami par pseudo",
+        "🖼️ Galerie, progression, paramètres et autres fenêtres recentrés légèrement vers le haut",
+        "🔐 Panneau Admin transformé en centre de commande à navigation latérale avec vue d’ensemble, accès serveur et gestion XP rapide",
+        "⋯ Menus de message et menu global protégés par une couche supérieure pour ne plus se mélanger",
+        "📱 Structure du panneau outils mobile réparée après suppression des mini-jeux"
+      ]
+    },
+    {
+      "version": "3.3.0-beta",
+      "date": "25/08/2026",
+      "title": "⭐ 3.3.0 Bêta — Consolidated Discord + XP Rebuild",
+      "changes": [
+        "🧩 Toutes les révisions R2/R3/R3.1/R3.2 sont regroupées dans une seule base consolidée",
+        "🧱 Les correctifs de timeline, login, F12/redimensionnement, sidebar et interface Discord sont conservés",
+        "⭐ Refonte complète de la progression : une seule ressource, l’XP",
+        "🗑️ Suppression de la monnaie banane, de sa boutique, de la conversion XP→bananes et des promotions boutique",
+        "🎮 Retrait des mini-jeux intégrés, Cookie Clicker, casino et classements mini-jeux",
+        "🎯 Missions quotidiennes simplifiées : messages, réactions et temps en vocal, récompenses uniquement en XP",
+        "🎨 Les thèmes se débloquent automatiquement selon le niveau XP",
+        "✨ Styles de pseudo : Glow niveau 3, Gradient niveau 7, Néon niveau 12",
+        "🧪 Theme Lab personnalisé débloqué automatiquement au niveau 20",
+        "🏆 Classement basé uniquement sur l’XP totale",
+        "💾 L’XP, les niveaux, séries et thèmes personnalisés existants restent persistants"
+      ]
+    },
+    {
+      "version": "3.2.9",
+      "date": "2026-04-07",
+      "title": "🎨 3.2.9 - Thèmes corrigés, historique de présence amélioré & animations",
+      "changes": [
+        "🎨 Thème Bleu Nuit: refait en mode sombre, plus lumineux/clair",
+        "🔴 Thème Rouge: vraies couleurs rouges au lieu de vert/bleu néon",
+        "🟡 Thème Jaune: vrai jaune doré au lieu d'orange",
+        "🩷 Thème Rose: version sombre ajoutée + version claire conservée (Rose Clair)",
+        "🟠 Thème Orange: vrai orange sombre au lieu de vert menthe",
+        "🎨 Thème personnalisé amélioré: couleurs de texte, accent et messages configurables",
+        "📋 Historique de présence: vert pour rejoindre, rouge pour quitter, meilleure lisibilité",
+        "🕚 Icône historique de présence changée",
+        "🎬 Animations de messages: correction du système pour que le changement d'animation fonctionne",
+        "📌 Version officielle 3.2.9"
+      ]
+    },
+    {
+      "version": "3.2.8-alpha",
+      "date": "2026-04-05",
+      "title": "🧪 3.2.8-alpha - Live Ops horaire, bannière flexible, SFX & stabilité",
+      "changes": [
+        "📌 Version maintenue en 3.2.8-alpha (pas de passage en 3.3.0 pour l'instant)",
+        "🛠️ Fix majeur reconnexion: plus de doublons du même compte dans la liste utilisateurs",
+        "🛠️ Reconnexion même appareil: remplacement automatique de la socket stale",
+        "🛠️ Présence améliorée: messages join/leave uniquement sur vraie transition online/offline",
+        "📱 Sidebar utilisateurs dédoublonnée + badge multi-appareils (x2, x3, ...)",
+        "🧩 Moteur de quêtes saisonnières dynamique (rotation hebdo, objectifs ajustés par saison/event)",
+        "🔐 E2EE alpha ajouté: annuaire de clés publiques + relais d'enveloppes chiffrées messages/fichiers",
+        "🤝 Moteur de recommandations sociales: score par amis communs + salons partagés + présence en ligne",
+        "🎛️ Admin Studio: mode auto-events on/off avec rotation horaire configurable (1h à 24h)",
+        "🗓️ Saisons enrichies: gestion du numéro, du label, de l'année et du multiplicateur jusqu'à x10",
+        "⚡ Events live: override de multiplicateur au lancement (défaut, x2, x5, x10)",
+        "🪧 Bannière live configurable: mode fermable (croix) ou mode toujours visible",
+        "🔊 Intégration SFX complète: frappe (key/space/enter), clic, switch salon, notif, vocal, rappels, social et rewards",
+        "🧱 Rotation live robuste: respect du mode auto, expiration/rotation fiabilisées côté serveur",
+        "🛰️ Base SFU conservée (mode runtime P2P/SFU configurable)",
+        "📊 Observabilité conservée: /api/observability/summary et /metrics"
+      ]
+    },
+    {
+      "version": "3.2.8",
+      "date": "2026-04-05",
+      "title": "🔧 3.2.8 - Stats, Ping, Mobile & Sync Vocal",
+      "changes": [
+        "📊 Statistiques serveur refaites: interface propre avec grille responsive, lisible sur petit écran",
+        "🏓 Nouveau: mesure du ping en temps réel (3 échantillons) avec affichage coloré (vert/orange/rouge)",
+        "🖥️ Latence serveur affichée séparément du ping réseau dans les stats",
+        "📶 Indicateur de jitter (stabilité de connexion) ajouté aux stats",
+        "📱 Mobile: plus de scroll qui dépasse le site (overscroll-behavior, position fixed, 100dvh)",
+        "📱 Blocage du pull-to-refresh sur mobile tout en gardant le scroll dans le chat",
+        "📱 Viewport amélioré: maximum-scale + viewport-fit=cover pour iOS",
+        "👤 Profil optimisé petit écran: modal scrollable, avatar/bannière réduits sur laptop et mobile",
+        "👤 Media query @max-height:700px pour les petits écrans de PC portables",
+        "🎥 Sync caméra/écran améliorée: le serveur envoie le statut vidéo/écran à la connexion",
+        "🎥 Gestion du glare WebRTC (rollback quand 2 peers envoient une offre en même temps)",
+        "🎥 3ème pass de renégociation ciblée pour les peers avec vidéo/écran actif",
+        "⭐ XP boosté: messages 18 XP (+3), réactions 8 XP (+3), vocal passif 5 XP/min (+2)",
+        "🎁 Login bonus augmenté: 60 XP de base, streak +15/jour (max +90)",
+        "🎯 Missions quotidiennes boostées: meilleurs rewards, clicker réduit à 100 clics",
+        "⏱️ Cooldown message réduit: 25s au lieu de 30s"
+      ]
+    },
+    {
+      "version": "3.2.7-beta",
+      "date": "2026-04-02",
+      "title": "🧪 3.2.7 Bêta - Profils, Clicker amélioré & Notifications sociales",
+      "changes": [
+        "⚠️ Version bêta — sera officialisée après correction des bugs restants",
+        "🍪 Cookie Clicker amélioré: animations de bonus (shake, glow, texte flottant) visibles 3-5s",
+        "🎁 Jackpot Clicker plus rare mais plus généreux: 50 XP + 5 🍌 par jackpot",
+        "🍌 Bonus bananes cookie plus rares (6% au lieu de 12%) pour plus de valeur",
+        "📊 Classement mis à jour en temps réel quand les bananes changent (gain, dépense, conversion)",
+        "🔁 Convertisseur XP → 🍌 amélioré: aperçu en direct du coût XP pendant la saisie",
+        "👤 Rôles XP déplacés du pseudo vers le profil utilisateur (plus lisible dans la liste)",
+        "🏅 Badge de rôle + niveau affiché directement sur le profil de chaque utilisateur",
+        "📅 Date \"Membre depuis\" affichée avec le mois complet en français sur les profils",
+        "✏️ Bio modifiable: chaque utilisateur peut écrire et sauvegarder sa propre bio (300 car.)",
+        "🎨 Couleur de bannière de profil personnalisable (couleur fixe ou dégradé pour niveau 10+)",
+        "⭐ Niveau et XP total visibles sur le profil de chaque utilisateur",
+        "👥 Notification de demande d'ami style jeu: popup avec boutons Accepter / Refuser",
+        "💾 Profils sauvegardés sur le serveur (bio, couleurs persistantes entre sessions)"
+      ]
+    },
+    {
+      "version": "3.2.7",
+      "date": "2026-04-02",
+      "title": "🚀 3.2.7 - Quêtes+, Cookie Clicker & rôles XP",
+      "changes": [
+        "🎯 Quêtes quotidiennes enrichies dans le système XP: Mini-jeux du jour + Cookie Clicker",
+        "🍪 Nouveau mini-jeu Cookie Clicker persistant par compte (clics sauvegardés serveur)",
+        "✨ Cookie Clicker récompense en XP à chaque clic avec drops aléatoires de bananes",
+        "🏅 Rôles XP style Discord ajoutés (Recrue, Bronze, Argent, Or, Platine, Diamant, Éternel)",
+        "🍌 Économie revue: dépenser des bananes ne retire plus d'XP automatiquement",
+        "🔁 Ajout d'un convertisseur XP → bananes manuel pour garder le contrôle propre de la progression",
+        "📊 Modal XP améliorée: affichage du rôle, quêtes supplémentaires et breakdown portefeuille/convertible",
+        "🔄 Synchronisation serveur renforcée pour XP, quêtes, rôles et progression clicker en temps réel"
+      ]
+    },
+    {
+      "version": "3.2.6",
+      "date": "2026-04-01",
+      "title": "📱 3.2.6 - Refonte mobile, fluidité UI & synchro",
+      "changes": [
+        "📱 Interface mobile remaniée: composition fixe, zones tactiles plus confortables, navigation plus rapide",
+        "🧭 Ajout d'une barre de raccourcis mobile animée (Salons, Vocal, DM, Outils, Écrire)",
+        "✨ Animations mobile plus fluides (dock, composer, transitions d'actions)",
+        "📋 Patch notes en ouverture manuelle uniquement (plus d'ouverture automatique à la connexion)",
+        "🔔 Badges non-lus synchronisés sur les raccourcis mobile (salons + DM)",
+        "🛠️ Synchronisation interface renforcée lors des changements de salon et du statut vocal",
+        "🧠 Serveur amélioré: versioning unifié et nouvelle API dashboard pour supervision"
+      ]
+    },
+    {
+      "version": "3.2.5",
+      "date": "2026-03-31",
+      "title": "⚡ 3.2.5 - Équilibrage boutique & Arena2D modes",
+      "changes": [
+        "🍌 Rééquilibrage boutique bananes: Confettis, Tremblement, Pluie et Feux augmentés d'au moins +40%",
+        "⚡ Flash rééquilibré: coût fortement augmenté (100 🍌) pour en faire un effet rare",
+        "💡 Flash visuel amélioré: durée augmentée à ~2 secondes pour un impact plus lisible",
+        "🕹️ Arena2D multijoueur enrichi avec 5 modes aléatoires synchronisés",
+        "🧱 Nouveaux éléments Arena2D selon le mode: murs, pièges, jump pads et tuyaux",
+        "⚔️ Nouveau comportement Duel: contact entre joueurs avec transfert de score",
+        "🎯 Interface Arena2D améliorée: affichage du mode actif et meilleure lisibilité du HUD",
+        "📋 Patch notes mobile: texte réduit et layout compact sur petits écrans"
+      ]
+    },
+    {
+      "version": "3.2.0",
+      "date": "2026-03-27",
+      "title": "🚀 Version Officielle 3.2.0 - Mini-jeux, Progression & Qualité de vie",
+      "changes": [
+        "✅ Passage officiel en version 3.2.0",
+        "🧠 Trivia fortement enrichi - Banque de 50+ questions",
+        "🎯 Trivia solo/multi étendu - Sessions plus longues et plus variées",
+        "💀 Pendu simplifié - Plus de tolérance d'erreurs",
+        "💡 Système d'indices dynamique dans le Pendu (solo + multi)",
+        "📚 Dictionnaire Pendu étendu avec beaucoup plus de mots",
+        "🕹️ Nouveau mini-jeu Arena 2D multijoueur en temps réel",
+        "🤖 Nouveau mode Arena 2D Solo Bot",
+        "⚔️ Sélecteur de mode Arena 2D (Solo Bot / Multijoueur)",
+        "⌨️ Contrôles Arena 2D clavier (flèches + ZQSD) + boutons UI",
+        "🏆 Nouveau classement Mini-Jeux persistant (points, V/N/D, parties)",
+        "🎮 Nouveau bloc Classement Mini-Jeux dans la modal de classement",
+        "🎁 Récompenses mini-jeux globales (Points + XP)",
+        "📈 Attribution automatique des récompenses pour jeux multi",
+        "📈 Attribution automatique des récompenses pour Trivia/Pendu solo",
+        "🔗 Intégration des jeux solo client (Quiz/Guess/Memory/Arena Solo) au système de récompenses",
+        "🛡️ Validation serveur anti-abus sur les récompenses client-déclarées",
+        "💾 Persistance des stats mini-jeux côté serveur",
+        "📡 Nouveaux events socket leaderboard mini-jeux + récompenses",
+        "🍌 Progression renforcée - Bonus quotidien + séries de connexion",
+        "🛍️ Boutique bananes utilitaire enrichie (boosts, protection série, cadence XP)",
+        "🧯 Limites anti-abus sur la boutique utilitaire",
+        "🎯 Missions quotidiennes (messages, réactions, vocal) avec récompenses",
+        "🎙️ XP passif en vocal (progression par minute active)",
+        "🔊 Améliorations modération vocale admin (mute/deafen/move/kick)",
+        "🧪 Correctif critique serveur - crash saveXP is not defined résolu",
+        "📜 Correctifs UX switch salon - focus sur les derniers messages",
+        "⬇️ Scroll salon fiabilisé avec positionnement en bas après chargement",
+        "🧼 Nettoyages divers et stabilité générale améliorée"
+      ]
+    },
+    {
+      "version": "3.0.4B",
+      "date": "2026-03-24",
+      "title": "🎮 Refonte Jeux, XP & Interface",
+      "changes": [
+        "🔧 Fix synchronisation jeux multijoueur - Les invitations fonctionnent correctement",
+        "🔄 Résolution dynamique des sockets - Plus de parties fantômes ou abandons incorrects",
+        "🧹 Nettoyage automatique des parties/invitations à la déconnexion",
+        "📨 Notifications d'invitation de jeu redessinées - Toast en bas à droite avec accept/refus",
+        "🎮 Interface des jeux redessinée - 3 catégories (Multijoueur, Culture & Quiz, Solo)",
+        "🏷️ Badges et tags sur les cartes de jeux (2J, VS, Solo, Culture...)",
+        "🔄 Système de rematch ajouté sur tous les jeux",
+        "🎯 Sélecteur Solo/Multi pour Quiz, Trivia et Pendu",
+        "✊ Pierre-Papier-Ciseaux multijoueur complet - 5 rounds, scores en temps réel",
+        "❓ Quiz multijoueur complet - Questions simultanées, résultats comparés, scores",
+        "🧠 Trivia multijoueur complet - Même principe que le Quiz avec questions culture générale",
+        "🪢 Pendu Co-op multijoueur - Devinez le mot à tour de rôle avec un ami",
+        "🚫 Système de blocage d'utilisateurs complet (bloquer/débloquer, onglet Bloqués)",
+        "📌 Panneau combiné Épinglés + Sauvegardés avec onglets",
+        "🗂️ Header réorganisé - Boutons groupés par catégorie, Stockage déplacé en sidebar",
+        "🤖 IA améliorée - 7 nouvelles catégories (histoire, défis, vacances, fun facts, compliments...)",
+        "💡 12 boutons de suggestion dans le chat IA (dé, histoire, défi, horoscope, top 5...)",
+        "⚔️ Affichage XP redessiné - Cercle de niveau animé, titres de rang (Recrue → Immortel)",
+        "📊 Stats XP détaillées avec 3 chips et barre de progression brillante",
+        "😊 Emoji Picker redessiné - Animation d'entrée, scrollbar stylisée, hover amélioré",
+        "🎞️ GIF Picker redessiné - 4 nouvelles catégories (anime, gaming, danse, chats)",
+        "🎨 Animations fluides sur les deux pickers (scale, fade, bordures accent)"
+      ]
+    },
+    {
+      "version": "3.0.3B",
+      "date": "2026-03-24",
+      "title": "🔊 Salons Vocaux & WebRTC",
+      "changes": [
+        "🎙️ Salons vocaux - 3 salons : Vocal Général, Gaming, Musique",
+        "🗣️ Communication audio WebRTC en temps réel entre utilisateurs",
+        "📹 Partage de caméra et d'écran dans les salons vocaux",
+        "🟢 Détection de parole - Contour animé vert quand quelqu'un parle",
+        "👥 Vue Discord-style - Cartes utilisateurs avec avatar et statut",
+        "📊 Participants visibles dans la sidebar sous chaque salon vocal",
+        "🎨 Interface vocale redessinée - Animations, ondes, effets visuels",
+        "🔇 Contrôles micro, son, caméra, écran avec feedback visuel",
+        "🔄 Synchronisation en temps réel des participants vocaux",
+        "✨ Animations d'apparition des cartes et effets de survol"
+      ]
+    },
+    {
+      "version": "3.0.2B",
+      "date": "2026-03-23",
+      "title": "🎨 Refonte Interface & Formatage",
+      "changes": [
+        "📐 Header compact - Icônes en barre horizontale avec animation stylée",
+        "✨ Animation d'ouverture/fermeture des icônes (scale + stagger)",
+        "🪟 Option Liquid Glass (iOS) - Effet glassmorphism sur toute l'interface",
+        "🔐 Admin Panel complètement refait - Design moderne avec onglets",
+        "📺 Admin: Diffusion sur l'écran de tous les utilisateurs",
+        "🎊 Admin: Effets visuels (confettis, tremblement, flash, matrix)",
+        "✏️ Formatage texte : **gras**, *italique*, ~~barré~~, __souligné__",
+        "🎨 Couleurs des thèmes respectées partout (--accent-rgb)",
+        "🔤 Traduction complète des paramètres dans les 8 langues",
+        "🗑️ Suppression du changement de pseudo dans les paramètres"
+      ]
+    },
+    {
+      "version": "3.0.1B",
+      "date": "2026-03-22",
+      "title": "🔧 Correctifs & Système de Comptes",
+      "changes": [
+        "🔑 Système de comptes avec mot de passe - Protégez votre pseudo !",
+        "🐛 Fix [object Object] et Invalid Date dans les messages",
+        "👥 Synchronisation amis améliorée - Statut en ligne en temps réel",
+        "🔄 Bannière de reconnexion avec animation de fermeture automatique",
+        "🛡️ Protection des pseudos enregistrés - Mot de passe requis si compte existant",
+        "📡 Mise à jour automatique de la liste d'amis (ajout, suppression, connexion/déconnexion)"
+      ]
+    },
+    {
+      "version": "3.0.0B",
+      "date": "2026-03-22",
+      "title": "🚀 La Méga Update - Tout en un !",
+      "changes": [
+        "🔖 Messages sauvegardés (bookmarks) - Sauvegardez vos messages favoris",
+        "👥 Système d'amis complet - Demandes, acceptation, liste d'amis en ligne",
+        "🏆 Système XP & Niveaux - Gagnez de l'XP en chattant, montez de niveau !",
+        "🏅 Classement (Leaderboard) - Comparez votre XP avec les autres",
+        "⏰ Système de rappels - /rappel 30m Réunion ou via le panneau",
+        "🔊 Soundboard - 10 effets sonores jouables pour tous le salon",
+        "💭 Statut personnalisé - En ligne, Absent, Ne pas déranger + texte custom",
+        "🔗 Aperçu de liens (Link Previews) - Titre, description, image des URLs",
+        "🛡️ Auto-modération - Anti-spam, filtre de liens, MAJUSCULES, mots interdits",
+        "💀 Nouveau jeu : Pendu - Devinez le mot lettre par lettre",
+        "🧠 Nouveau jeu : Trivia - 20 questions de culture générale, gagnez de l'XP",
+        "👁️ Confirmations de lecture (Read Receipts) - Voyez qui a lu vos messages",
+        "📂 Catégories de salons repliables - Cliquez pour réduire les groupes",
+        "🎮 Les jeux donnent maintenant de l'XP !",
+        "/rappel, /statut - Nouvelles commandes chat",
+        "🔖 Bouton Sauvegarder dans le menu contextuel des messages"
+      ]
+    },
+    {
+      "version": "2.9.5B",
+      "date": "2026-03-22",
+      "title": "✨ UX & Chat améliorés",
+      "changes": [
+        "📅 Séparateurs de date entre les messages (Aujourd'hui, Hier, date complète)",
+        "⬇️ Bouton flottant 'Scroll to bottom' avec compteur de messages non-lus",
+        "🔴 Barre 'Nouveaux messages' quand vous scrollez vers le haut (style Discord)",
+        "📦 Regroupement des messages consécutifs (même utilisateur = header masqué)",
+        "😊 Emoji shortcodes : tapez :fire: :heart: :rocket: :skull: etc.",
+        "💻 Blocs de code : entourez de ` pour inline ou ``` pour multi-ligne",
+        "📊 Page de statistiques serveur en temps réel (bouton dans le header)",
+        "🎨 UI améliorée : ombres, avatars plus grands, scrollbar personnalisée",
+        "💬 Highlight des mentions (barre orange à gauche)",
+        "🎮 Animations améliorées dans les jeux (drop, pop, win pulse)",
+        "📊 API /api/stats publique pour les statistiques du serveur"
+      ]
+    },
+    {
+      "version": "2.9.4B",
+      "date": "2026-01-19",
+      "title": "🎬 Médias intégrés & UI",
+      "changes": [
+        "🎧 Lecteurs audio/vidéo intégrés pour les pièces jointes (y compris DMs)",
+        "📺 Lecteur YouTube intégré dans les aperçus de liens",
+        "🔗 Aperçu direct des liens audio/vidéo (player intégré)",
+        "👥 Sélection des joueurs multijoueur corrigée (liste des connectés)",
+        "📏 Largeur des lecteurs et bulles média étendue"
+      ]
+    },
+    {
+      "version": "2.9.3B",
+      "date": "2026-01-19",
+      "title": "🧭 DocSpace & Expérience améliorée 🗄️ DocSpace Beta & Stockage",
+      "changes": [
+        "🗄️ Icône stockage pour le serveur",
+        "✨ Micro‑animations visuelles (header + prévisualisation)",
+        "📁 Stockage amélioré (tout type + 100MB)",
+        "💬 DMs plus fluides avec indicateur de frappe",
+        "📎 Pièces jointes dans les DMs",
+        "📌 Épingles admin synchronisées",
+        "🔐 Accès sécurisé mémorisé localement",
+        "📁 Stockage de tous types de fichiers (jusqu'à 100MB)",
+        "💬 DMs améliorés (scroll fluide, indicateur de frappe, pièces jointes)",
+        "📌 Épinglage admin synchronisé pour tout le serveur",
+        "🔐 Code d'accès à l'entrée (59123) avec mémorisation locale",
+        "✨ Aperçu de capture/paste plus transparent avec animation"
+      ]
+    },
+    {
+      "version": "2.9.2",
+      "date": "2026-01-14",
+      "title": "� Panel Admin Renforcé & Apps Natives",
+      "changes": [
+        "🔐 Panel Admin considérablement amélioré",
+        "📢 Système d'annonces épinglées pour tous",
+        "🎨 Personnalisation du nom du serveur",
+        "👋 Message de bienvenue personnalisable",
+        "🎮 Contrôle des mini-jeux (activer/désactiver)",
+        "📋 Système de logs serveur complet",
+        "💾 Export des logs en JSON",
+        "🔊 Fonction Unmute tous",
+        "🔄 Réinitialisation complète du serveur",
+        "🏷️ Badge version V2.9.2 en bas à gauche",
+        "💻 Application Windows (.exe) disponible",
+        "📱 Application Android (.apk) disponible"
+      ]
+    },
+    {
+      "version": "2.9.1",
+      "date": "2026-01-14",
+      "title": "🎮 Mini-Jeux Multijoueur",
+      "changes": [
+        "🎮 Système de mini-jeux complet (Morpion, Puissance 4, Pierre-Papier-Ciseaux, Quiz, Memory, Devine le Nombre)",
+        "👥 Mode multijoueur en temps réel avec système d'invitation",
+        "🤖 Mode vs Bot intelligent pour jouer seul",
+        "📨 Notifications d'invitation de jeu",
+        "🔧 Correction du bug des GIFs qui se superposaient",
+        "🗑️ Suppression du curseur personnalisé buggy",
+        "💬 Amélioration de l'IA locale (100+ réponses)"
+      ]
+    },
+    {
+      "version": "2.9.0",
+      "date": "2026-01-13",
+      "title": "✨ Grande mise à jour sociale",
+      "changes": [
+        "📊 Système de sondages interactifs",
+        "👤 Profils utilisateurs personnalisables",
+        "💌 Messages privés (DM) avec persistance",
+        "🎭 Statuts personnalisés (En ligne, Absent, Ne pas déranger)",
+        "🖼️ GIFs intégrés avec recherche Giphy",
+        "🤖 Assistant IA GeminiBot intégré",
+        "📌 Messages épinglés",
+        "🖼️ Galerie multimédia (images, fichiers, liens)"
+      ]
+    },
+    {
+      "version": "2.8.0",
+      "date": "2026-01-10",
+      "title": "🎨 Refonte visuelle",
+      "changes": [
+        "🎨 Nouveau design moderne style Discord",
+        "🌙 Mode sombre amélioré",
+        "💫 Animations fluides",
+        "📱 Interface responsive pour mobile",
+        "🔔 Système de notifications amélioré",
+        "⚡ Optimisation des performances"
+      ]
+    },
+    {
+      "version": "2.7.0",
+      "date": "2026-01-05",
+      "title": "💬 Salons de discussion",
+      "changes": [
+        "📁 Système de salons (Général, Jeux, Musique, Tech, Random)",
+        "🔒 Salons privés avec code d'accès",
+        "📜 Historique par salon",
+        "👥 Liste des utilisateurs en temps réel",
+        "🔄 Reconnexion automatique"
+      ]
+    },
+    {
+      "version": "2.6.0",
+      "date": "2026-01-01",
+      "title": "😄 Réactions & Émojis",
+      "changes": [
+        "😄 Réactions aux messages",
+        "🎨 Picker d'émojis complet",
+        "↩️ Système de réponse aux messages",
+        "✏️ Édition de messages",
+        "🗑️ Suppression de messages"
+      ]
+    },
+    {
+      "version": "2.5.0",
+      "date": "2025-12-28",
+      "title": "📎 Partage de fichiers",
+      "changes": [
+        "📎 Upload de fichiers et images",
+        "🖼️ Prévisualisation des images",
+        "📁 Support de nombreux formats",
+        "🔗 Partage de liens avec aperçu",
+        "💾 Téléchargement de fichiers"
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2025-12-20",
+      "title": "🚀 Lancement ChatRoom V2",
+      "changes": [
+        "🌐 Architecture client-serveur avec Socket.IO",
+        "💬 Chat en temps réel",
+        "👤 Système d'utilisateurs",
+        "🎨 Interface utilisateur moderne",
+        "📱 Compatible mobile et desktop"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2025-12-01",
+      "title": "🎉 Première version",
+      "changes": [
+        "💬 Chat basique",
+        "👤 Pseudonymes",
+        "🎨 Interface simple"
+      ]
+    }
+  ]
+}

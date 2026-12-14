@@ -1,0 +1,35 @@
+/* PC action system. Navigation, media tiles and game controls keep their geometry. */
+@media (min-width:761px){
+ body.ds-v2{--action-height:38px;--action-radius:10px;--action-ease:cubic-bezier(.22,1,.36,1)}
+ body.ds-v2 :is(button,[role="button"]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ body.ds-v2 button:disabled{cursor:not-allowed;opacity:.46;filter:saturate(.55)}
+ body.ds-v2 button[aria-busy="true"]{cursor:progress}
+ body.ds-v2 :is(.cc-actions,.cc-toolbar,.cc-form,.ww-actions,.ww-toolbar,.dialog-actions,.feature-actions,.v2-notice-filters,.ds-shop-filters,.sp380-tabs) button,
+ body.ds-v2 :is(button.primary,button.danger,button.cc-danger-button,button[data-v2-action]){
+  min-height:var(--action-height)!important;padding:8px 14px!important;border-radius:var(--action-radius)!important;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;vertical-align:middle;
+  font-family:inherit;font-weight:600;font-size:13px;line-height:1.35;white-space:normal;
+  border:1px solid color-mix(in srgb,var(--border) 80%,var(--text) 9%);
+  background:color-mix(in srgb,var(--hover) 88%,transparent);color:var(--text);
+  box-shadow:inset 0 1px #ffffff08;
+  transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 180ms ease,translate 140ms var(--action-ease);
+ }
+ body.ds-v2 :is(.cc-actions,.cc-toolbar,.cc-form,.ww-actions,.ww-toolbar,.dialog-actions,.feature-actions,.v2-notice-filters,.ds-shop-filters,.sp380-tabs) button:not(:disabled):hover,
+ body.ds-v2 :is(button.primary,button.danger,button.cc-danger-button,button[data-v2-action]):not(:disabled):hover{
+  background:color-mix(in srgb,var(--hover) 88%,var(--text) 12%);border-color:color-mix(in srgb,var(--border) 60%,var(--accent) 40%);
+ }
+ body.ds-v2 :is(.cc-actions,.cc-toolbar,.cc-form,.ww-actions,.ww-toolbar,.dialog-actions,.feature-actions) button:not(:disabled):active,
+ body.ds-v2 :is(button.primary,button.danger,button.cc-danger-button,button[data-v2-action]):not(:disabled):active{translate:0 1px;box-shadow:inset 0 2px 5px #0003}
+ body.ds-v2 button.primary{background:var(--button)!important;color:#fff!important;border-color:color-mix(in srgb,var(--button) 65%,white 35%)!important;box-shadow:inset 0 1px #ffffff26,0 3px 10px #0002}
+ body.ds-v2 button.primary:not(:disabled):hover{background:color-mix(in srgb,var(--button) 85%,white 15%)!important}
+ body.ds-v2 :is(button.danger,button.cc-danger-button){background:color-mix(in srgb,var(--danger) 11%,var(--panel))!important;color:var(--danger)!important;border-color:color-mix(in srgb,var(--danger) 40%,var(--border))!important}
+ body.ds-v2 :is(button.danger,button.cc-danger-button):not(:disabled):hover{background:color-mix(in srgb,var(--danger) 22%,var(--panel))!important}
+ body.ds-v2 :is(.v2-notice-filters,.ds-shop-filters,.sp380-tabs) button:is(.active,[aria-pressed="true"],[aria-selected="true"]){color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
+ body.ds-v2 :is(.cc-actions,.cc-toolbar,.cc-form,.ww-actions,.ww-toolbar,.dialog-actions,.feature-actions) button>.icon{width:18px;height:18px;flex-shrink:0}
+ body.ds-v2 :is(.topbar-tools,.v58-account-actions) button:not(#notifications-button){width:36px!important;height:36px!important;min-height:36px!important;padding:8px!important;border-radius:10px!important;display:grid;place-items:center;transition:background-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
+ body.ds-v2 :is(.topbar-tools,.v58-account-actions) button>.icon{width:20px;height:20px}
+ body.ds-v2 :is(.topbar-tools,.v58-account-actions) button:not(:disabled):hover{background:var(--hover);color:var(--text)}
+ body.ds-v2 :is(.topbar-tools,.v58-account-actions) button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+}
+@media(prefers-reduced-motion:reduce){body.ds-v2 button{transition:none!important;translate:none!important}}
+body.ds-v2:is(.reduce-motion,[data-glass-motion="off"]) button{transition:none!important;translate:none!important}

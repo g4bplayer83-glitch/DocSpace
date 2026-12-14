@@ -1,0 +1,11 @@
+(()=>{'use strict';let active=false,previousOpen=false;const key='docspace.arcade.membersHidden';
+function update(){const isArcade=window.DocSpace?.state?.view==='arcade'||document.body.classList.contains('ds-games-active');const members=document.getElementById('members'),tools=document.querySelector('.topbar-tools');if(!members||!tools)return;
+ let button=document.getElementById('ds-arcade-members-toggle');if(!button){button=document.createElement('button');button.id='ds-arcade-members-toggle';button.className='icon-button';button.type='button';button.setAttribute('aria-controls','members');button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v3"/></svg>';tools.append(button);button.onclick=()=>{const visible=members.getClientRects().length>0;document.body.classList.toggle('ds-arcade-members-collapsed',visible);members.classList.toggle('open',!visible);try{localStorage.setItem(key,String(visible));}catch{}refresh(button,members);window.dispatchEvent(new Event('resize'));};}
+ button.hidden=!isArcade;document.body.dataset.arcadeView=String(isArcade);
+ if(isArcade&&!active){previousOpen=members.classList.contains('open');let saved=null;try{saved=localStorage.getItem(key);}catch{}document.body.classList.toggle('ds-arcade-members-collapsed',saved==='true');if(saved==='false')members.classList.add('open');}
+ if(!isArcade&&active){document.body.classList.remove('ds-arcade-members-collapsed');members.classList.toggle('open',previousOpen);}
+ active=isArcade;refresh(button,members);
+}
+function refresh(button,members){const visible=members.getClientRects().length>0;button.title=visible?'Masquer les membres':'Afficher les membres';button.setAttribute('aria-label',button.title);button.setAttribute('aria-expanded',String(visible));}
+window.addEventListener('docspace:navigate',()=>requestAnimationFrame(update));window.addEventListener('docspace:connected',update);window.addEventListener('resize',()=>requestAnimationFrame(update));new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['class']});update();
+})();

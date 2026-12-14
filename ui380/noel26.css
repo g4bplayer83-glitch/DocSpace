@@ -1,0 +1,27 @@
+#sp380-open{display:flex;align-items:center;gap:9px;text-align:left;width:100%;border-radius:10px;padding:8px;background:#39315e;color:#fff}
+#sp380-open b{margin-inline-start:auto;padding:2px 8px;border-radius:20px;background:#241d46}
+.ds-store-glyph{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#7054cc}
+.ds-shop-hero,.ds-winter-hero{background:radial-gradient(ellipse at 85% 15%,#4b729a,transparent 55%),linear-gradient(130deg,#181634,#332967);color:#fff;border:1px solid #8971c7;border-radius:17px;padding:20px}
+.ds-shop-filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.ds-shop-filters [aria-pressed="true"]{background:#7253ce;color:white}
+.sp380-item .sp380-art{transition:filter .2s ease,background-position .3s ease}
+.sp380-item:is(:hover,:focus-within) .sp380-art{filter:brightness(1.2) saturate(1.2)}
+.ds-winter-link{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;width:100%;margin:12px 0;padding:11px;background:#233851;color:#effbff;border:1px solid #547794}
+.ds-winter-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;background:radial-gradient(circle at 85% 25%,#3b6282 0,transparent 50%),#172941}
+.ds-winter-hero h2{margin:6px 0}.ds-winter-hero p{margin:0}.ds-winter-hero>span{font-size:clamp(32px,8vw,76px);color:#ffdda7;text-shadow:0 0 22px #fff1ba}
+.ds-advent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(72px,100%),1fr));gap:8px;margin-top:12px}
+.ds-advent-grid button{display:grid;gap:3px;min-height:62px;place-content:center;background:#233c59;color:#eef8ff;border:1px solid #5d7eaa;border-radius:12px}
+.ds-advent-grid button:enabled{background:#3a5875;box-shadow:0 0 14px #90caff3a}
+.ds-advent-grid button:enabled:hover{background:#526c93}.ds-advent-grid button span{font-size:11px}
+#docspace-release-news.ds-news-winter{background:linear-gradient(135deg,#fcdfad,#a7e8ff,#6978b9);border-color:#fff0c8;box-shadow:0 0 0 4px #354768,0 18px 60px #142139cc}
+#docspace-release-news.ds-news-winter .ds-news-frame{background:radial-gradient(ellipse at top,#fff0d1,#d8eeff 64%,#e8e6ff)}
+#docspace-release-news.ds-news-winter .ds-news-frame header{background:linear-gradient(105deg,#b4ddff,#fdf7e7,#b4ddff);border-radius:20px}
+#docspace-release-news.ds-news-winter ul{background:none}
+.ds-news-calendar{margin:6px;background:#244c73;color:#fff;border:1px solid #82a3c7}
+@media(prefers-reduced-motion:reduce){.sp380-item .sp380-art{transition:none}}
+.ds-add-account{width:min(420px,calc(100vw - 28px));background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px}
+.ds-add-account::backdrop{background:#0d0919ba}
+.ds-add-account form,.ds-add-account label{display:grid;gap:8px}
+.ds-add-account label:has(input[type=checkbox]){display:flex;align-items:center}
+.ds-add-account footer{display:flex;justify-content:flex-end;gap:8px}
+.ds-add-account h2,.ds-add-account p{margin:0}

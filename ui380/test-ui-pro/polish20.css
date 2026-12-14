@@ -1,0 +1,79 @@
+
+/* Native editing stays in charge of caret, selection, clipboard, and IME. */
+body.ds-v2 #composer .v2-input-wrap{position:relative;display:block;flex:1;min-width:0;width:0;align-self:stretch}
+body.ds-v2 #composer .v2-input-wrap #message-input{display:block;width:100%;min-width:0;min-height:36px!important;max-height:min(180px,25dvh);line-height:1.45;padding:8px 6px!important;resize:none;box-sizing:border-box;border:0;background:transparent;box-shadow:none;position:relative;z-index:1;caret-color:var(--accent)}
+body.ds-v2 .v2-letter-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;display:block}
+body.ds-v2 .v2-letter-mirror{display:block;position:absolute;top:0;left:0;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;color:var(--text);min-height:100%}
+body.ds-v2 .v2-input-wrap:not([data-letter-mirror]) .v2-letter-clip{display:none}
+body.ds-v2 #composer .v2-input-wrap[data-letter-mirror] #message-input{color:transparent!important;text-shadow:none!important;-webkit-text-fill-color:transparent}
+body.ds-v2 .v2-new-letter{display:inline-block;animation:v2-letter-in 140ms cubic-bezier(.22,1,.36,1) both}
+@keyframes v2-letter-in{from{opacity:.15;translate:0 3px}to{opacity:1;translate:0 0}}
+/* Shared binary controls, native inputs remain successful form controls. */
+body.ds-v2 input.v2-native-toggle{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important;opacity:0!important;clip-path:inset(50%);pointer-events:none}
+body.ds-v2 .v2-toggle-slot{display:inline-flex;vertical-align:middle;flex-shrink:0;line-height:1}
+body.ds-v2 .v2-toggle-slot .squish-switch{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;width:44px!important;height:25px!important;min-height:0!important;border-radius:14px!important}
+body.ds-v2 button.v2-static-switch{position:relative;width:44px!important;height:25px!important;min-height:25px!important;border-radius:20px!important;padding:3px!important;border:1px solid #7e7990!important;background:#565265!important;box-shadow:none;display:inline-flex!important;align-items:center}
+body.ds-v2 button.v2-static-switch span{width:17px;height:17px;background:#ece8f5;border-radius:50%;display:block;translate:0 0}
+body.ds-v2 button.v2-static-switch[aria-checked=true]{background:#a98be5!important}
+body.ds-v2 button.v2-static-switch[aria-checked=true] span{translate:18px 0;background:#241c33}
+body.ds-v2 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+body.ds-v2 .setting-row>label{flex:1;min-width:0;line-height:1.5;font-size:13px}
+/* Profiles and the compact account bar. */
+body.ds-v2 .ui-profile-dialog{max-height:calc(100dvh - 40px)}
+body.ds-v2 .ui-profile-banner{height:150px}
+body.ds-v2 .ui-profile-main{padding:0 22px 22px}
+body.ds-v2 .ui-profile-main>.avatar{width:76px;height:76px;border-width:5px;margin-top:-36px}
+body.ds-v2 .ui-profile-main h2{font-size:24px;line-height:1.25;margin:12px 0 7px}
+body.ds-v2 .ui-profile-badges{gap:5px;margin:10px 0 16px}
+body.ds-v2 .ui-profile-badges span{font-size:10px;padding:4px 7px;line-height:1.4}
+body.ds-v2 .ui-profile-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.ds-v2 .ui-profile-actions button{min-width:0;min-height:40px}
+body.ds-v2 .v2-discord-dock .self-card strong{max-width:125px;font-size:12px}
+body.ds-v2 .v2-discord-dock .v58-account-actions button{width:30px!important;height:34px!important;min-height:34px!important;padding:5px!important;flex:0 0 30px}
+body.ds-v2 .v2-discord-dock .v58-account-actions button.v58-chevron{width:12px!important;flex-basis:12px!important;padding:0!important}
+body.ds-v2 :is(.v58-dock-popup,.v59-submenu){border:1px solid var(--border);border-radius:13px;background:var(--panel);color:var(--text);box-shadow:0 16px 38px #0005;padding:12px;max-width:calc(100vw - 20px)}
+body.ds-v2 .v58-dock-popup>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+body.ds-v2 .v58-dock-popup :is(input,select){border-radius:9px;min-height:38px}
+/* Settings and administrative reading rhythm. */
+body.ds-v2 #settings-dialog{width:min(1120px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+body.ds-v2 #settings-content{min-width:0;padding:24px;scrollbar-gutter:stable}
+body.ds-v2 #settings-tabs button{min-height:40px;border-radius:9px;padding:10px 12px;text-align:left}
+body.ds-v2 #settings-content :is(input:not([type=checkbox]):not([type=range]):not([type=color]),select,textarea){min-height:40px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--rail);color:var(--text)}
+body.ds-v2 .v2-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body.ds-v2 .v2-preset-preview{height:125px!important}
+body.ds-v2 .v2-preset{min-width:0;padding:10px!important;border-radius:13px}
+body.ds-v2 .v2-saved-note{padding:10px 12px;border:1px solid var(--green);border-radius:9px;color:var(--green);font-size:12px}
+body.ds-v2 #control-center-dialog .cc-tabs{min-height:0;scrollbar-gutter:stable}
+body.ds-v2 #control-center-dialog .cc-content{padding:20px 24px;scrollbar-gutter:stable;min-width:0}
+body.ds-v2 .cc-content .cc-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+body.ds-v2 .cc-content .cc-toolbar h3{margin:0 0 6px;font-size:21px}
+body.ds-v2 .cc-content .cc-toolbar p{margin:0;max-width:70ch;line-height:1.5;color:var(--muted);font-size:12px}
+body.ds-v2 .cc-content :is(.cc-form,.cc-actions){gap:12px}
+body.ds-v2 .cc-content .cc-card{padding:18px;border-radius:13px}
+body.ds-v2 .cc-table-wrap{max-width:100%;overflow:auto;scrollbar-width:thin}
+body.ds-v2 :is(.cc-table,.ww-main table) :is(th,td){padding:11px 12px;line-height:1.45;vertical-align:middle;font-size:12px}
+body.ds-v2 .cc-table th{position:sticky;top:0;background:var(--panel);z-index:1;text-align:left;color:var(--muted)}
+body.ds-v2 .cc-table tr:hover td{background:color-mix(in srgb,var(--accent) 4%,transparent)}
+@media(max-width:900px){body.ds-v2 .v2-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ body.ds-v2 #composer .v2-input-wrap #message-input{font-size:16px;padding-inline:3px!important;max-height:min(120px,25dvh)}
+ body.ds-v2 #settings-content{padding:15px}
+ body.ds-v2 .v2-presets{gap:9px}.v2-preset-preview{height:100px!important}
+ body.ds-v2 .ui-profile-banner{height:125px}
+ body.ds-v2 .ui-profile-main{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){body.ds-v2 .v2-new-letter{animation:none!important}}
+@media(forced-colors:active){body.ds-v2 .v2-letter-clip{display:none!important}body.ds-v2 #composer .v2-input-wrap #message-input{color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}}
+body.ds-v2 #settings-tabs .v2-settings-group{display:block;color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;padding:18px 12px 6px}
+body.ds-v2 :is(#mc-dialog,#ai40-dialog){border:1px solid var(--border);border-radius:16px;background:var(--panel);color:var(--text);max-height:calc(100dvh - 24px)}
+body.ds-v2 :is(.mc-top,.ai40-head){padding:15px 20px;border-bottom:1px solid var(--border);background:var(--panel);color:var(--text);min-height:70px}
+body.ds-v2 :is(.mc-sidebar,.ai40-side){background:var(--rail);border-color:var(--border);padding:16px 12px;scrollbar-gutter:stable;overflow:auto;min-height:0}
+body.ds-v2 :is(#mc-menu,#ai40-nav){gap:5px}
+body.ds-v2 :is(#mc-menu,#ai40-nav) button{padding:10px 12px;border-radius:9px;min-height:40px;font-size:13px;border:1px solid transparent;background:transparent;color:var(--text);box-shadow:none}
+body.ds-v2 :is(#mc-menu,#ai40-nav) button.active{background:color-mix(in srgb,var(--accent) 15%,var(--panel));border-color:var(--accent);color:var(--accent)}
+body.ds-v2 :is(.mc-page-head,.ai40-head){display:flex;justify-content:space-between;align-items:center;gap:16px}
+body.ds-v2 :is(.mc-page-head h3,.ai40-head h2){font-size:21px;margin:0}
+body.ds-v2 :is(.mc-panel,.ai40-card){border:1px solid var(--border);border-radius:13px;padding:18px;background:var(--panel);color:var(--text)}
+body.ds-v2 :is(.mc-content,.ai40-body){min-width:0;padding:18px 22px;scrollbar-gutter:stable}
+body.ds-v2 :is(#mc-dialog,#ai40-dialog) :is(input:not([type=checkbox]):not([type=range]),select,textarea){border-radius:9px;border:1px solid var(--border);background:var(--rail);color:var(--text);min-height:38px;padding:9px 11px}
+@media(max-width:760px){body.ds-v2 :is(.mc-content,.ai40-body){padding:12px}body.ds-v2 :is(.mc-top,.ai40-head){padding:12px;min-height:60px}}
